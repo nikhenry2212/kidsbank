@@ -447,6 +447,66 @@
 
 
     /* ============================================
+       AVATAR COM UPLOAD
+    ============================================ */
+
+    .avatar-container {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      cursor: pointer;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid var(--primary-color, #5b5bf7);
+      transition: all 0.3s;
+      background: #fff1c7;
+    }
+
+    .avatar-container:hover {
+      transform: scale(1.05);
+      border-color: var(--primary-color, #5b5bf7);
+      box-shadow: 0 0 20px rgba(91, 91, 247, 0.3);
+    }
+
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .avatar-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.4);
+      color: white;
+      font-size: 18px;
+      opacity: 0;
+      transition: opacity 0.3s;
+      border-radius: 50%;
+    }
+
+    .avatar-container:hover .avatar-overlay {
+      opacity: 1;
+    }
+
+    .avatar-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      background: #fff1c7;
+      border-radius: 50%;
+    }
+
+
+    /* ============================================
        TEMAS - CORES
     ============================================ */
 
@@ -802,21 +862,105 @@
     }
 
 
-    .avatar {
+    .avatar-container {
 
-      width: 42px;
-      height: 42px;
+      position: relative;
+
+      width: 44px;
+      height: 44px;
 
       border-radius: 50%;
+
+      cursor: pointer;
+
+      overflow: hidden;
+
+      flex-shrink: 0;
+
+      border:
+        2px solid var(--primary-color, #5b5bf7);
+
+      transition: all .3s;
+
+      background: #fff1c7;
+
+    }
+
+
+    .avatar-container:hover {
+
+      transform: scale(1.05);
+
+      border-color:
+        var(--primary-color, #5b5bf7);
+
+      box-shadow:
+        0 0 20px rgba(91, 91, 247, .3);
+
+    }
+
+
+    .avatar-img {
+
+      width: 100%;
+      height: 100%;
+
+      object-fit: cover;
+
+      display: block;
+
+    }
+
+
+    .avatar-overlay {
+
+      position: absolute;
+
+      inset: 0;
 
       display: flex;
 
       align-items: center;
       justify-content: center;
 
+      background:
+        rgba(0, 0, 0, .4);
+
+      color: white;
+
+      font-size: 18px;
+
+      opacity: 0;
+
+      transition: opacity .3s;
+
+      border-radius: 50%;
+
+    }
+
+
+    .avatar-container:hover .avatar-overlay {
+
+      opacity: 1;
+
+    }
+
+
+    .avatar-placeholder {
+
+      width: 100%;
+      height: 100%;
+
+      display: flex;
+
+      align-items: center;
+      justify-content: center;
+
+      font-size: 24px;
+
       background: #fff1c7;
 
-      font-size: 22px;
+      border-radius: 50%;
 
     }
 
@@ -2081,12 +2225,17 @@
       }
 
 
-      .avatar {
+      .avatar-container {
 
         width: 38px;
         height: 38px;
 
-        font-size: 20px;
+      }
+
+
+      .avatar-overlay {
+
+        font-size: 14px;
 
       }
 
@@ -2419,9 +2568,19 @@
 
       <div class="profile">
 
-        <div class="avatar">
-          👦
+        <!-- AVATAR CLICÁVEL PARA UPLOAD -->
+        <div class="avatar-container" onclick="document.getElementById('avatarInput').click()">
+
+          <img id="avatarImage" class="avatar-img" src="" alt="Avatar">
+
+          <div class="avatar-overlay">
+            📷
+          </div>
+
         </div>
+
+        <!-- INPUT OCULTO PARA UPLOAD -->
+        <input type="file" id="avatarInput" accept="image/*" style="display:none" onchange="uploadAvatar(event)">
 
         <div class="profile-info">
 
@@ -3378,6 +3537,100 @@
 
 
     /* ============================================
+       AVATAR - UPLOAD E EXIBIÇÃO
+    ============================================ */
+
+    // Carrega o avatar salvo
+    function carregarAvatar() {
+      const avatarImg = document.getElementById('avatarImage');
+      if (!avatarImg) return;
+
+      // Tenta carregar do localStorage (cache)
+      const cachedAvatar = localStorage.getItem('kidsbank_avatar');
+      if (cachedAvatar) {
+        avatarImg.src = cachedAvatar;
+        return;
+      }
+
+      // Busca do backend via Web App
+      fetch(WEBAPP_URL + '?action=getAvatar')
+        .then(response => response.text())
+        .then(data => {
+          try {
+            const result = JSON.parse(data);
+            if (result && result !== '') {
+              avatarImg.src = result;
+              localStorage.setItem('kidsbank_avatar', result);
+            }
+          } catch (e) {
+            // Se não for JSON, ignora
+          }
+        })
+        .catch(() => {});
+    }
+
+    // Upload do avatar
+    async function uploadAvatar(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      // Verifica se é uma imagem
+      if (!file.type.startsWith('image/')) {
+        showToast('📷 Por favor, selecione uma imagem!');
+        return;
+      }
+
+      // Limita o tamanho (máx 200KB)
+      if (file.size > 200 * 1024) {
+        showToast('📷 Imagem muito grande! Máx 200KB');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = async function(e) {
+        const base64 = e.target.result;
+
+        // Mostra preview imediato
+        const avatarImg = document.getElementById('avatarImage');
+        if (avatarImg) {
+          avatarImg.src = base64;
+        }
+
+        // Salva no cache local
+        localStorage.setItem('kidsbank_avatar', base64);
+
+        // Envia para o backend
+        try {
+          showToast('🔄 Salvando avatar...');
+
+          await fetch(WEBAPP_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              action: 'salvarAvatar',
+              avatar: base64
+            })
+          });
+
+          showToast('✅ Avatar salvo com sucesso! 🎉');
+
+        } catch (error) {
+          console.error('❌ Erro ao salvar avatar:', error);
+          showToast('❌ Erro ao salvar avatar. Tente novamente.');
+        }
+      };
+
+      reader.readAsDataURL(file);
+
+      // Limpa o input para permitir re-upload do mesmo arquivo
+      event.target.value = '';
+    }
+
+
+    /* ============================================
        CONFIGURAÇÃO
     ============================================ */
 
@@ -3767,7 +4020,7 @@
 
     /* ============================================
        CARREGAR DADOS REAIS - VIA API PÚBLICA
-       ============================================ */
+    ============================================ */
 
     async function carregarDadosReais() {
 
@@ -4151,17 +4404,22 @@
       }
 
       // =========================================
-      // 2. SALDO
+      // 2. AVATAR
+      // =========================================
+      carregarAvatar();
+
+      // =========================================
+      // 3. SALDO
       // =========================================
       atualizarSaldo(saldo);
 
       // =========================================
-      // 3. XP E NÍVEL
+      // 4. XP E NÍVEL
       // =========================================
       atualizarXP(xp, nivel);
 
       // =========================================
-      // 4. CONTAGEM DE INVESTIMENTOS
+      // 5. CONTAGEM DE INVESTIMENTOS
       // =========================================
       const investmentCount = document.getElementById('investmentCount');
       if (investmentCount) {
@@ -4170,17 +4428,17 @@
       }
 
       // =========================================
-      // 5. META
+      // 6. META
       // =========================================
       atualizarMeta(saldo, meta);
 
       // =========================================
-      // 6. LISTA DE INVESTIMENTOS
+      // 7. LISTA DE INVESTIMENTOS
       // =========================================
       renderizarInvestimentos(dados.investimentos || []);
 
       // =========================================
-      // 7. LISTA DE CONQUISTAS
+      // 8. LISTA DE CONQUISTAS
       // =========================================
       renderizarConquistas(dados.conquistas || []);
     }
