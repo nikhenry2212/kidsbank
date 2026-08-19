@@ -188,6 +188,518 @@
 
 
     /* ============================================
+       BOTÃO TEMAS
+    ============================================ */
+
+    .theme-toggle {
+
+      position: fixed;
+
+      bottom: 90px;
+
+      right: 16px;
+
+      z-index: 50;
+
+      width: 48px;
+      height: 48px;
+
+      border-radius: 50%;
+
+      background:
+        rgba(255, 255, 255, .95);
+
+      box-shadow:
+        0 4px 20px rgba(0, 0, 0, .15);
+
+      font-size: 22px;
+
+      display: flex;
+
+      align-items: center;
+      justify-content: center;
+
+      backdrop-filter: blur(5px);
+
+      border:
+        2px solid rgba(91, 91, 247, .2);
+
+    }
+
+
+    .theme-toggle:active {
+
+      transform: scale(.9);
+
+    }
+
+
+    /* ============================================
+       PAINEL TEMAS
+    ============================================ */
+
+    .theme-panel {
+
+      position: fixed;
+
+      bottom: 150px;
+
+      right: 16px;
+
+      z-index: 49;
+
+      background:
+        rgba(255, 255, 255, .95);
+
+      backdrop-filter: blur(10px);
+
+      border-radius: 20px;
+
+      padding: 16px;
+
+      box-shadow:
+        0 10px 40px rgba(0, 0, 0, .15);
+
+      display: none;
+
+      flex-direction: column;
+
+      gap: 8px;
+
+      min-width: 160px;
+
+      border:
+        1px solid rgba(0, 0, 0, .05);
+
+    }
+
+
+    .theme-panel.open {
+
+      display: flex;
+
+      animation:
+        fadeIn .25s ease;
+
+    }
+
+
+    .theme-panel-title {
+
+      font-size: 12px;
+
+      font-weight: bold;
+
+      color: var(--muted);
+
+      text-align: center;
+
+      margin-bottom: 4px;
+
+      letter-spacing: .5px;
+
+    }
+
+
+    .theme-option {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 10px;
+
+      padding: 10px 14px;
+
+      border-radius: 12px;
+
+      background: transparent;
+
+      color: var(--text);
+
+      font-size: 13px;
+
+      font-weight: 500;
+
+      transition: all .2s;
+
+      width: 100%;
+
+      text-align: left;
+
+      border:
+        2px solid transparent;
+
+    }
+
+
+    .theme-option:active {
+
+      transform: scale(.95);
+
+    }
+
+
+    .theme-option.active {
+
+      border-color:
+        var(--primary);
+
+      background: #f0f0ff;
+
+    }
+
+
+    .theme-option .theme-color {
+
+      width: 24px;
+      height: 24px;
+
+      border-radius: 50%;
+
+      flex-shrink: 0;
+
+      border:
+        2px solid rgba(0, 0, 0, .1);
+
+    }
+
+
+    /* ============================================
+       GIF DE CARREGAMENTO POR TEMA
+    ============================================ */
+
+    .theme-gif-container {
+      position: relative;
+      width: 100%;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 10px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .theme-gif-container img {
+      height: 100%;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+
+    .loading-gif {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: 16px;
+      z-index: 5;
+    }
+
+    .loading-gif.hidden {
+      display: none;
+    }
+
+    .loading-gif img {
+      width: 60px;
+      height: 60px;
+      animation: pulse 1s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      50% {
+        transform: scale(1.1);
+        opacity: 0.7;
+      }
+    }
+
+    .theme-gif-dark {
+      background: linear-gradient(135deg, #0f0f1a, #1a1a2e);
+    }
+    .theme-gif-mario {
+      background: linear-gradient(135deg, #ff6b35, #e83a2e);
+    }
+    .theme-gif-sonic {
+      background: linear-gradient(135deg, #1a237e, #0d47a1);
+    }
+    .theme-gif-minecraft {
+      background: linear-gradient(135deg, #7cb342, #33691e);
+    }
+    .theme-gif-fireworks {
+      background: linear-gradient(135deg, #1a0a2e, #2d1b69);
+    }
+    .theme-gif-rainbow {
+      background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+    }
+    .theme-gif-unicorn {
+      background: linear-gradient(135deg, #f8bbd0, #ce93d8);
+    }
+
+
+    /* ============================================
+       TEMAS - CORES
+    ============================================ */
+
+    /* Tema Dark (padrão) */
+    .theme-dark {
+      --bg-start: #0f0f1a;
+      --bg-end: #1a1a2e;
+      --card-bg: #16213e;
+      --primary-color: #6c63ff;
+      --primary-dark: #5a52d5;
+      --text-color: #e8e8f0;
+      --muted-color: #8888aa;
+      --shadow-color: rgba(108, 99, 255, 0.15);
+      --border-color: #2a2a4a;
+    }
+
+    /* Tema Mario */
+    .theme-mario {
+      --bg-start: #ff6b35;
+      --bg-end: #e83a2e;
+      --card-bg: #fff8f0;
+      --primary-color: #e83a2e;
+      --primary-dark: #c0392b;
+      --text-color: #2d1b0e;
+      --muted-color: #8b5e3c;
+      --shadow-color: rgba(232, 58, 46, .2);
+      --border-color: #d4a574;
+    }
+
+    /* Tema Sonic */
+    .theme-sonic {
+      --bg-start: #1a237e;
+      --bg-end: #0d47a1;
+      --card-bg: #e8f0fe;
+      --primary-color: #0d47a1;
+      --primary-dark: #0a2a6a;
+      --text-color: #0a1e3c;
+      --muted-color: #5c7cb8;
+      --shadow-color: rgba(13, 71, 161, .2);
+      --border-color: #8ab4f8;
+    }
+
+    /* Tema Minecraft */
+    .theme-minecraft {
+      --bg-start: #7cb342;
+      --bg-end: #33691e;
+      --card-bg: #f1f8e9;
+      --primary-color: #33691e;
+      --primary-dark: #1a3a0a;
+      --text-color: #1a3a0a;
+      --muted-color: #6a8f4a;
+      --shadow-color: rgba(51, 105, 30, .2);
+      --border-color: #8bc34a;
+    }
+
+    /* Tema Fireworks */
+    .theme-fireworks {
+      --bg-start: #1a0a2e;
+      --bg-end: #2d1b69;
+      --card-bg: #f5edff;
+      --primary-color: #9c27b0;
+      --primary-dark: #6a1b7a;
+      --text-color: #1a0a2e;
+      --muted-color: #7b5b9a;
+      --shadow-color: rgba(156, 39, 176, .2);
+      --border-color: #ce93d8;
+    }
+
+    /* Tema Arco-Íris */
+    .theme-rainbow {
+      --bg-start: #ff6b6b;
+      --bg-end: #4ecdc4;
+      --card-bg: #fffff0;
+      --primary-color: #ff6b6b;
+      --primary-dark: #e83a3a;
+      --text-color: #2d2d2d;
+      --muted-color: #8a8a8a;
+      --shadow-color: rgba(255, 107, 107, .2);
+      --border-color: #ffd93d;
+    }
+
+    /* Tema Unicórnio */
+    .theme-unicorn {
+      --bg-start: #f8bbd0;
+      --bg-end: #ce93d8;
+      --card-bg: #fce4ec;
+      --primary-color: #ad1457;
+      --primary-dark: #7a0b3a;
+      --text-color: #4a1a3a;
+      --muted-color: #8a4a7a;
+      --shadow-color: rgba(173, 20, 87, .2);
+      --border-color: #f48fb1;
+    }
+
+
+    /* ============================================
+       APLICAÇÃO DO TEMA
+    ============================================ */
+
+    body {
+      background:
+        linear-gradient(180deg,
+          var(--bg-start) 0%,
+          var(--bg-end) 100%);
+      transition: background .5s ease;
+    }
+
+    body .balance-card {
+      background:
+        linear-gradient(135deg,
+          var(--primary-color),
+          var(--primary-dark, var(--primary-color))) !important;
+    }
+
+    body .xp-progress {
+      background: var(--primary-color) !important;
+    }
+
+    body .goal-progress {
+      background: var(--primary-color) !important;
+    }
+
+    body .action-card {
+      background: var(--card-bg) !important;
+      color: var(--text-color) !important;
+      border: 1px solid var(--border-color, transparent);
+    }
+
+    body .xp-card {
+      background: var(--card-bg) !important;
+      color: var(--text-color) !important;
+      border: 1px solid var(--border-color, transparent);
+    }
+
+    body .goal-card {
+      background: var(--card-bg) !important;
+      color: var(--text-color) !important;
+      border: 1px solid var(--border-color, transparent);
+    }
+
+    body .topbar {
+      background: var(--card-bg) !important;
+      border-bottom: 1px solid var(--border-color, transparent);
+    }
+
+    body .bottom-nav {
+      background: var(--card-bg) !important;
+      border-top: 1px solid var(--border-color, transparent);
+    }
+
+    body .nav-item.active {
+      background:
+        color-mix(in srgb,
+          var(--primary-color) 15%,
+          transparent) !important;
+      color: var(--primary-color) !important;
+    }
+
+    body .nav-item {
+      color: var(--muted-color) !important;
+    }
+
+    body .sound-toggle {
+      border-color:
+        var(--primary-color) !important;
+      background: var(--card-bg) !important;
+      color: var(--text-color) !important;
+    }
+
+    body .theme-toggle {
+      border-color:
+        var(--primary-color) !important;
+      background: var(--card-bg) !important;
+      color: var(--text-color) !important;
+    }
+
+    body .theme-panel {
+      background: var(--card-bg) !important;
+      color: var(--text-color) !important;
+      border-color: var(--border-color, transparent) !important;
+    }
+
+    body .theme-option {
+      color: var(--text-color) !important;
+    }
+
+    body .theme-option.active {
+      border-color: var(--primary-color) !important;
+      background: color-mix(in srgb, var(--primary-color) 10%, transparent) !important;
+    }
+
+    body .toast {
+      background: var(--text-color) !important;
+      color: var(--card-bg) !important;
+    }
+
+    body .xp-top>div:last-child {
+      color: var(--primary-color) !important;
+    }
+
+    body .goal-header span {
+      color: var(--primary-color) !important;
+    }
+
+    body .back-button {
+      background: var(--card-bg) !important;
+      color: var(--text-color) !important;
+      border: 1px solid var(--border-color, transparent);
+    }
+
+    body .investment-item {
+      background: var(--card-bg) !important;
+      color: var(--text-color) !important;
+      border: 1px solid var(--border-color, transparent);
+    }
+
+    body .investment-data div {
+      background: color-mix(in srgb, var(--card-bg) 90%, var(--text-color) 10%) !important;
+    }
+
+    body .achievement {
+      background: var(--card-bg) !important;
+      border: 1px solid var(--border-color, transparent);
+    }
+
+    body .amount-grid button {
+      background: var(--card-bg) !important;
+      color: var(--primary-color) !important;
+      border: 1px solid var(--border-color, transparent);
+    }
+
+    body .amount-grid button.selected {
+      background: var(--primary-color) !important;
+      color: white !important;
+    }
+
+    body .custom-amount input {
+      background: var(--card-bg) !important;
+      color: var(--text-color) !important;
+      border-color: var(--border-color, transparent) !important;
+    }
+
+    body .custom-amount input:focus {
+      border-color: var(--primary-color) !important;
+    }
+
+    body .xp-bar,
+    body .goal-bar {
+      background: color-mix(in srgb, var(--card-bg) 70%, var(--text-color) 30%) !important;
+    }
+
+
+    /* ============================================
        TOPBAR
     ============================================ */
 
@@ -1657,6 +2169,38 @@
 
       }
 
+
+      .theme-toggle {
+
+        width: 42px;
+        height: 42px;
+
+        font-size: 19px;
+
+        bottom: 80px;
+
+      }
+
+
+      .theme-panel {
+
+        bottom: 130px;
+
+        min-width: 140px;
+
+        padding: 12px;
+
+      }
+
+      .theme-gif-container {
+        height: 60px;
+      }
+
+      .loading-gif img {
+        width: 40px;
+        height: 40px;
+      }
+
     }
 
 
@@ -1755,6 +2299,94 @@
   </button>
 
 
+  <!-- =========================================
+       TEMAS
+  ========================================== -->
+
+  <button class="theme-toggle" id="themeToggle" onclick="toggleThemePanel()" title="Escolher tema">
+    🎨
+  </button>
+
+
+  <div class="theme-panel" id="themePanel">
+
+    <div class="theme-panel-title">
+      🎨 Escolha seu tema
+    </div>
+
+
+    <button class="theme-option active" data-theme="dark" onclick="aplicarTema('dark')">
+
+      <span class="theme-color" style="background:linear-gradient(135deg,#0f0f1a,#1a1a2e);">
+      </span>
+
+      🌙 Dark
+
+    </button>
+
+
+    <button class="theme-option" data-theme="mario" onclick="aplicarTema('mario')">
+
+      <span class="theme-color" style="background:linear-gradient(135deg,#ff6b35,#e83a2e);">
+      </span>
+
+      🍄 Mario
+
+    </button>
+
+
+    <button class="theme-option" data-theme="sonic" onclick="aplicarTema('sonic')">
+
+      <span class="theme-color" style="background:linear-gradient(135deg,#1a237e,#0d47a1);">
+      </span>
+
+      ⚡ Sonic
+
+    </button>
+
+
+    <button class="theme-option" data-theme="minecraft" onclick="aplicarTema('minecraft')">
+
+      <span class="theme-color" style="background:linear-gradient(135deg,#7cb342,#33691e);">
+      </span>
+
+      ⛏️ Minecraft
+
+    </button>
+
+
+    <button class="theme-option" data-theme="fireworks" onclick="aplicarTema('fireworks')">
+
+      <span class="theme-color" style="background:linear-gradient(135deg,#1a0a2e,#2d1b69);">
+      </span>
+
+      🎆 Fireworks
+
+    </button>
+
+
+    <button class="theme-option" data-theme="rainbow" onclick="aplicarTema('rainbow')">
+
+      <span class="theme-color" style="background:linear-gradient(135deg,#ff6b6b,#4ecdc4);">
+      </span>
+
+      🌈 Arco-Íris
+
+    </button>
+
+
+    <button class="theme-option" data-theme="unicorn" onclick="aplicarTema('unicorn')">
+
+      <span class="theme-color" style="background:linear-gradient(135deg,#f8bbd0,#ce93d8);">
+      </span>
+
+      🦄 Unicórnio
+
+    </button>
+
+  </div>
+
+
   <div id="app">
 
 
@@ -1822,6 +2454,14 @@
       ======================================== -->
 
       <section id="screen-home" class="screen active">
+
+        <!-- GIF DE CARREGAMENTO POR TEMA -->
+        <div class="theme-gif-container" id="themeGifContainer">
+          <img id="themeGifImage" src="" alt="GIF do tema" loading="lazy">
+          <div class="loading-gif" id="loadingGif">
+            <img src="https://cdn.pixabay.com/animation/2024/12/02/02/56/02-56-03-27_512.gif" alt="Carregando...">
+          </div>
+        </div>
 
         <div class="welcome">
 
@@ -2033,6 +2673,14 @@
 
       <section id="screen-investimentos" class="screen">
 
+        <!-- GIF DE CARREGAMENTO POR TEMA -->
+        <div class="theme-gif-container" id="themeGifContainer2">
+          <img id="themeGifImage2" src="" alt="GIF do tema" loading="lazy">
+          <div class="loading-gif" id="loadingGif2">
+            <img src="https://cdn.pixabay.com/animation/2024/12/02/02/56/02-56-03-27_512.gif" alt="Carregando...">
+          </div>
+        </div>
+
         <div class="screen-title">
 
           <button class="back-button" onclick="navigate('home')">
@@ -2070,6 +2718,14 @@
       ======================================== -->
 
       <section id="screen-pix" class="screen">
+
+        <!-- GIF DE CARREGAMENTO POR TEMA -->
+        <div class="theme-gif-container" id="themeGifContainer3">
+          <img id="themeGifImage3" src="" alt="GIF do tema" loading="lazy">
+          <div class="loading-gif" id="loadingGif3">
+            <img src="https://cdn.pixabay.com/animation/2024/12/02/02/56/02-56-03-27_512.gif" alt="Carregando...">
+          </div>
+        </div>
 
         <div class="screen-title">
 
@@ -2155,6 +2811,14 @@
       ======================================== -->
 
       <section id="screen-conquistas" class="screen">
+
+        <!-- GIF DE CARREGAMENTO POR TEMA -->
+        <div class="theme-gif-container" id="themeGifContainer4">
+          <img id="themeGifImage4" src="" alt="GIF do tema" loading="lazy">
+          <div class="loading-gif" id="loadingGif4">
+            <img src="https://cdn.pixabay.com/animation/2024/12/02/02/56/02-56-03-27_512.gif" alt="Carregando...">
+          </div>
+        </div>
 
         <div class="screen-title">
 
@@ -2517,6 +3181,203 @@
 
 
     /* ============================================
+       SISTEMA DE TEMAS E GIFS
+    ============================================ */
+
+    const TEMAS_GIFS = {
+      dark: {
+        gif: '',
+        loading: 'https://cdn.pixabay.com/animation/2024/12/02/02/56/02-56-03-27_512.gif',
+        bgClass: 'theme-gif-dark'
+      },
+      mario: {
+        gif: 'https://giffiles.alphacoders.com/277/27.gif',
+        loading: 'https://cdn.pixabay.com/animation/2024/12/02/02/56/02-56-03-27_512.gif',
+        bgClass: 'theme-gif-mario'
+      },
+      sonic: {
+        gif: 'https://www.gifcen.com/wp-content/uploads/2022/03/sonic-gif-2.gif',
+        loading: 'https://cdn.pixabay.com/animation/2024/12/02/02/56/02-56-03-27_512.gif',
+        bgClass: 'theme-gif-sonic'
+      },
+      minecraft: {
+        gif: 'https://i.pinimg.com/originals/7a/96/93/7a96939d200f86ed03714c175a63af7b.gif',
+        loading: 'https://cdn.pixabay.com/animation/2024/12/02/02/56/02-56-03-27_512.gif',
+        bgClass: 'theme-gif-minecraft'
+      },
+      fireworks: {
+        gif: 'https://clan.fastly.steamstatic.com/images//36145520/690bd0e955607ae01d69737c1d5ae179b086040d.gif',
+        loading: 'https://cdn.pixabay.com/animation/2024/12/02/02/56/02-56-03-27_512.gif',
+        bgClass: 'theme-gif-fireworks'
+      },
+      rainbow: {
+        gif: 'https://cdn.pixabay.com/animation/2024/12/02/02/56/02-56-03-27_512.gif',
+        loading: 'https://cdn.pixabay.com/animation/2024/12/02/02/56/02-56-03-27_512.gif',
+        bgClass: 'theme-gif-rainbow'
+      },
+      unicorn: {
+        gif: 'https://cdn.pixabay.com/animation/2024/12/02/02/56/02-56-03-27_512.gif',
+        loading: 'https://cdn.pixabay.com/animation/2024/12/02/02/56/02-56-03-27_512.gif',
+        bgClass: 'theme-gif-unicorn'
+      }
+    };
+
+    const TEMA_SALVO =
+      localStorage.getItem(
+        'kidsbank_theme'
+      ) || 'dark';
+
+
+    function toggleThemePanel() {
+
+      const panel =
+        document.getElementById(
+          'themePanel'
+        );
+
+      panel.classList.toggle(
+        'open'
+      );
+
+    }
+
+
+    function atualizarGifTema(tema) {
+      const containers = document.querySelectorAll('.theme-gif-container');
+      const images = document.querySelectorAll('[id^="themeGifImage"]');
+      const loadings = document.querySelectorAll('[id^="loadingGif"]');
+
+      const temaInfo = TEMAS_GIFS[tema] || TEMAS_GIFS.dark;
+
+      containers.forEach((container, index) => {
+        container.className = 'theme-gif-container ' + temaInfo.bgClass;
+      });
+
+      images.forEach((img) => {
+        if (temaInfo.gif) {
+          img.src = temaInfo.gif;
+          img.alt = 'GIF ' + tema;
+          img.style.display = 'block';
+        } else {
+          img.style.display = 'none';
+        }
+      });
+
+      loadings.forEach((loading) => {
+        loading.querySelector('img').src = temaInfo.loading;
+      });
+    }
+
+
+    function toggleLoading(mostrar) {
+      const loadings = document.querySelectorAll('[id^="loadingGif"]');
+      loadings.forEach((loading) => {
+        if (mostrar) {
+          loading.classList.remove('hidden');
+        } else {
+          loading.classList.add('hidden');
+        }
+      });
+    }
+
+
+    function aplicarTema(tema) {
+
+      console.log('🎨 Aplicando tema:', tema);
+
+      // Remove todas as classes de tema do body
+      document.body.className = document.body.className
+        .split(' ')
+        .filter(c => !c.startsWith('theme-'))
+        .join(' ');
+
+      // Adiciona a classe do tema selecionado
+      if (tema !== 'default') {
+        document.body.classList.add('theme-' + tema);
+      } else {
+        document.body.classList.add('theme-dark');
+      }
+
+      // Atualiza o GIF do tema
+      atualizarGifTema(tema);
+
+      // Salva no localStorage
+      localStorage.setItem('kidsbank_theme', tema);
+
+      // Atualiza os botões ativos
+      document.querySelectorAll('.theme-option').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.dataset.theme === tema) {
+          btn.classList.add('active');
+        }
+      });
+
+      // Mostra toast
+      const nomes = {
+        dark: '🌙 Dark',
+        mario: '🍄 Mario',
+        sonic: '⚡ Sonic',
+        minecraft: '⛏️ Minecraft',
+        fireworks: '🎆 Fireworks',
+        rainbow: '🌈 Arco-Íris',
+        unicorn: '🦄 Unicórnio'
+      };
+
+      showToast(`🎨 Tema: ${nomes[tema] || tema}`);
+
+      // Fecha o painel
+      document.getElementById('themePanel').classList.remove('open');
+
+      // Toca um som de confirmação
+      playMoneySound();
+
+    }
+
+
+    // Fecha o painel ao clicar fora
+    document.addEventListener(
+      'click',
+      function (event) {
+
+        const panel =
+          document.getElementById(
+            'themePanel'
+          );
+
+        const toggle =
+          document.getElementById(
+            'themeToggle'
+          );
+
+        if (
+          panel &&
+          panel.classList.contains(
+            'open'
+          )
+        ) {
+
+          if (
+            !panel.contains(
+              event.target
+            ) &&
+            !toggle.contains(
+              event.target
+            )
+          ) {
+
+            panel.classList.remove(
+              'open'
+            );
+
+          }
+
+        }
+
+      }
+    );
+
+
+    /* ============================================
        CONFIGURAÇÃO
     ============================================ */
 
@@ -2834,6 +3695,18 @@
       'DOMContentLoaded',
       function () {
 
+        // Aplica o tema salvo após 100ms
+        setTimeout(() => {
+          aplicarTema(TEMA_SALVO);
+
+          // Marca o botão ativo
+          document.querySelectorAll('.theme-option').forEach(btn => {
+            if (btn.dataset.theme === TEMA_SALVO) {
+              btn.classList.add('active');
+            }
+          });
+        }, 100);
+
         carregarDashboard();
 
       }
@@ -2893,111 +3766,230 @@
 
 
     /* ============================================
-       CARREGAR DADOS REAIS - CORRIGIDO
+       CARREGAR DADOS REAIS - VIA API PÚBLICA
        ============================================ */
-/* ============================================
-   CARREGAR DADOS REAIS - VIA WEB APP
-   ============================================ */
-/* ============================================
-   CARREGAR DADOS REAIS - VIA WEB APP
-   ============================================ */
-/* ============================================
-   CARREGAR DADOS REAIS - VIA WEB APP (GET)
-   ============================================ */
 
-async function carregarDadosReais() {
-  try {
-    console.log('📊 INÍCIO - Carregando dados via Web App...');
+    async function carregarDadosReais() {
 
-    // 🔥 USA A URL COM O PARÂMETRO CORRETO
-    const url = WEBAPP_URL + '?action=getDashboard';
-    console.log('🔗 URL:', url);
-    
-    const response = await fetch(url);
-    
-    // Verifica se a resposta é OK
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+      // Mostra o loading
+      toggleLoading(true);
+
+      try {
+
+        console.log(
+          '📊 INÍCIO - Carregando dados da planilha...'
+        );
+
+
+        const [
+          config,
+          investimentos,
+          conquistas,
+          movimentacoes
+        ] =
+          await Promise.all([
+
+            getSheetData(
+              'CONFIG'
+            ),
+
+            getSheetData(
+              'INVESTIMENTOS'
+            ),
+
+            getSheetData(
+              'CONQUISTAS'
+            ),
+
+            getSheetData(
+              'MOVIMENTACOES'
+            )
+
+          ]);
+
+
+        console.log(
+          '🔍 CONFIG RAW:',
+          config
+        );
+
+
+        const dados = {};
+
+
+        if (
+          config &&
+          config.length > 0
+        ) {
+
+          config.forEach(
+            (row, index) => {
+
+              const values =
+                Object.values(
+                  row
+                );
+
+              console.log(
+                `📌 Linha ${index + 1}:`,
+                values
+              );
+
+
+              if (
+                values.length >= 2
+              ) {
+
+                const chave =
+                  String(
+                    values[0] ||
+                    ''
+                  ).trim();
+
+                const valor =
+                  values[1];
+
+
+                if (
+                  chave &&
+                  chave !==
+                  'Campo' &&
+                  chave !==
+                  'Campo Nome'
+                ) {
+
+                  dados[chave] =
+                    valor;
+
+                  console.log(
+                    `  ${chave} = ${valor}`
+                  );
+
+                }
+
+              }
+
+            }
+          );
+
+        }
+
+
+        console.log(
+          '📋 DADOS EXTRAÍDOS:',
+          dados
+        );
+
+
+        const usuario = {
+
+          nome:
+            dados['Nome'] ||
+            dados['nome'] ||
+            'Amigo',
+
+          saldo:
+            Number(
+              dados['Saldo'] ||
+              dados['saldo'] ||
+              0
+            ),
+
+          xp:
+            Number(
+              dados['XP'] ||
+              dados['xp'] ||
+              0
+            ),
+
+          nivel:
+            Number(
+              dados['Nivel'] ||
+              dados['nível'] ||
+              dados['Nível'] ||
+              1
+            ),
+
+          meta:
+            Number(
+              dados['Meta'] ||
+              dados['meta'] ||
+              100
+            )
+
+        };
+
+
+        console.log(
+          '👤 USUÁRIO FINAL:',
+          usuario
+        );
+
+
+        usuario.nivel =
+          calcularNivel(
+            usuario.xp
+          );
+
+
+        dashboard = {
+
+          usuario:
+
+            usuario,
+
+          investimentos:
+            investimentos || [],
+
+          conquistas:
+            conquistas || [],
+
+          metas: [],
+
+          movimentacoes:
+            movimentacoes || []
+
+        };
+
+
+        renderizarDashboard(
+          dashboard
+        );
+
+
+        showToast(
+          `👋 Olá, ${usuario.nome}!`
+        );
+
+        // Oculta o loading após carregar
+        toggleLoading(false);
+
+
+      } catch (error) {
+
+        console.error(
+          '❌ Erro:',
+          error
+        );
+
+        dashboard =
+          getMockData();
+
+        renderizarDashboard(
+          dashboard
+        );
+
+        showToast(
+          '⚠️ Usando dados offline'
+        );
+
+        // Oculta o loading mesmo em caso de erro
+        toggleLoading(false);
+
+      }
+
     }
-    
-    const text = await response.text();
-    console.log('📄 Resposta bruta:', text);
-    
-    // 🔥 Tenta parsear como JSON
-    let data;
-    try {
-      data = JSON.parse(text);
-    } catch (e) {
-      console.error('❌ Não é JSON:', text);
-      throw new Error('Resposta não é JSON válido');
-    }
-    
-    console.log('📦 DASHBOARD RECEBIDO:', data);
 
-    if (data.error) {
-      throw new Error(data.error);
-    }
-
-    if (!data.usuario) {
-      throw new Error('Dados do usuário não encontrados');
-    }
-
-    // 🔥 USA OS DADOS RECEBIDOS
-    dashboard = data;
-    renderizarDashboard(dashboard);
-    showToast(`👋 Olá, ${data.usuario.nome || 'Amigo'}!`);
-
-  } catch (error) {
-    console.error('❌ Erro ao carregar dados via Web App:', error);
-    showToast('⚠️ Erro ao carregar dados. Usando modo offline.');
-    
-    // Fallback para dados mock
-    dashboard = getMockData();
-    renderizarDashboard(dashboard);
-  }
-
-  try {
-    console.log('📊 INÍCIO - Carregando dados via Web App...');
-
-    // 🔥 USA O WEB APP VIA GET (SEM CORS)
-    const response = await fetch(WEBAPP_URL + '?action=getDashboard');
-    
-    const text = await response.text();
-    console.log('📄 Resposta bruta:', text);
-    
-    // Tenta parsear como JSON
-    let data;
-    try {
-      data = JSON.parse(text);
-    } catch (e) {
-      console.error('❌ Resposta não é JSON:', text);
-      throw new Error('Resposta do servidor não é JSON válido');
-    }
-    
-    console.log('📦 DASHBOARD RECEBIDO:', data);
-
-    if (data.error) {
-      throw new Error(data.error);
-    }
-
-    if (!data.usuario) {
-      throw new Error('Dados do usuário não encontrados');
-    }
-
-    // 🔥 USA OS DADOS RECEBIDOS
-    dashboard = data;
-    renderizarDashboard(dashboard);
-    showToast(`👋 Olá, ${data.usuario.nome || 'Amigo'}!`);
-
-  } catch (error) {
-    console.error('❌ Erro ao carregar dados via Web App:', error);
-    showToast('⚠️ Erro ao carregar dados. Usando modo offline.');
-    
-    // Fallback para dados mock
-    dashboard = getMockData();
-    renderizarDashboard(dashboard);
-  }
-}
 
     /* ============================================
        MOCK
