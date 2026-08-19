@@ -1,1552 +1,4231 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
+
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+
+  <meta name="viewport" content="width=device-width,
+             initial-scale=1.0,
+             viewport-fit=cover,
+             maximum-scale=1.0,
+             user-scalable=no">
+
   <title>KidsBank 🚀</title>
-  
+
   <style>
     /* ============================================
-       RESET E BASE
+       RESET
     ============================================ */
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
     :root {
+
       --primary: #5b5bf7;
       --primary-dark: #4545d9;
+
       --green: #19c37d;
       --yellow: #ffc928;
       --pink: #ff5ca8;
+
       --background: #f4f6ff;
+
       --text: #202338;
       --muted: #8589a5;
+
       --card: #ffffff;
+
     }
 
-    html, body {
+
+    /* ============================================
+       BASE
+    ============================================ */
+
+    html,
+    body {
+
       width: 100%;
       height: 100%;
+
       margin: 0;
       padding: 0;
+
       overflow: hidden;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: #f4f6ff;
+
+      font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        Helvetica,
+        Arial,
+        sans-serif;
+
+      background:
+        linear-gradient(180deg,
+          #f5f6ff 0%,
+          #eef1ff 100%);
+
       color: var(--text);
+
       -webkit-text-size-adjust: 100%;
       -webkit-tap-highlight-color: transparent;
+
     }
 
-    button, input {
+
+    button,
+    input {
+
       font-family: inherit;
+
       border: none;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-      touch-action: manipulation;
+
       outline: none;
+
+      -webkit-tap-highlight-color: transparent;
+
+      touch-action: manipulation;
+
     }
 
-    button:active { transform: scale(0.97); }
 
-    .sound-toggle {
-      position: fixed;
-      top: 76px;
-      right: 16px;
-      z-index: 50;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.9);
-      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-      font-size: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      backdrop-filter: blur(5px);
-      border: 2px solid rgba(91,91,247,0.2);
-      transition: all 0.3s;
+    button {
+
+      cursor: pointer;
+
     }
 
-    .sound-toggle:active { transform: scale(0.9); }
-    .sound-toggle.muted { opacity: 0.5; border-color: #ccc; }
+
+    button:active {
+
+      transform: scale(.97);
+
+    }
+
+
+    /* ============================================
+       APP
+    ============================================ */
 
     #app {
+
       display: flex;
+
       flex-direction: column;
+
       width: 100%;
-      height: 100%;
+
       height: 100vh;
       height: 100dvh;
+
       max-width: 100%;
-      background: #f4f6ff;
+
+      background: var(--background);
+
       overflow: hidden;
+
       margin: 0 auto;
+
       position: relative;
+
     }
+
+
+    /* ============================================
+       BOTÃO SOM
+    ============================================ */
+
+    .sound-toggle {
+
+      position: fixed;
+
+      top: 76px;
+
+      right: 16px;
+
+      z-index: 50;
+
+      width: 40px;
+      height: 40px;
+
+      border-radius: 50%;
+
+      background:
+        rgba(255, 255, 255, .92);
+
+      box-shadow:
+        0 4px 15px rgba(0, 0, 0, .10);
+
+      font-size: 18px;
+
+      display: flex;
+
+      align-items: center;
+      justify-content: center;
+
+      backdrop-filter: blur(5px);
+
+      border:
+        2px solid rgba(91, 91, 247, .2);
+
+    }
+
+
+    .sound-toggle.muted {
+
+      opacity: .5;
+
+      border-color: #ccc;
+
+    }
+
+
+    /* ============================================
+       TOPBAR
+    ============================================ */
 
     .topbar {
+
       flex-shrink: 0;
+
       display: flex;
+
       align-items: center;
+
       justify-content: space-between;
-      padding: 12px 16px;
-      padding-top: max(12px, env(safe-area-inset-top));
-      padding-left: max(16px, env(safe-area-inset-left));
-      padding-right: max(16px, env(safe-area-inset-right));
-      background: #ffffff;
-      min-height: 64px;
-      box-shadow: 0 2px 20px rgba(40, 44, 90, .08);
+
+      padding:
+        max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 12px max(16px, env(safe-area-inset-left));
+
+      background: white;
+
+      min-height: 72px;
+
+      box-shadow:
+        0 4px 20px rgba(40, 44, 90, .08);
+
       z-index: 10;
+
     }
+
 
     .brand {
+
       display: flex;
+
       align-items: center;
+
       gap: 10px;
+
+      min-width: 0;
+
     }
+
 
     .brand-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
+
+      width: 44px;
+      height: 44px;
+
+      flex-shrink: 0;
+
+      border-radius: 14px;
+
       display: flex;
+
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, #6868ff, #8c7bff);
-      font-size: 20px;
-      flex-shrink: 0;
+
+      background:
+        linear-gradient(135deg,
+          #6868ff,
+          #8c7bff);
+
+      font-size: 23px;
+
     }
 
-    .brand strong { display: block; font-size: 16px; line-height: 1.2; }
-    .brand span { display: block; font-size: 10px; color: var(--muted); }
+
+    .brand strong {
+
+      display: block;
+
+      font-size: 17px;
+
+      line-height: 1.2;
+
+    }
+
+
+    .brand span {
+
+      display: block;
+
+      margin-top: 2px;
+
+      font-size: 10px;
+
+      color: var(--muted);
+
+    }
+
 
     .profile {
+
       display: flex;
+
       align-items: center;
+
       gap: 8px;
+
+      flex-shrink: 0;
+
     }
+
 
     .avatar {
-      width: 38px;
-      height: 38px;
+
+      width: 42px;
+      height: 42px;
+
       border-radius: 50%;
+
       display: flex;
+
       align-items: center;
       justify-content: center;
+
       background: #fff1c7;
-      font-size: 19px;
-      flex-shrink: 0;
+
+      font-size: 22px;
+
     }
 
-    .profile-info { text-align: right; }
-    .profile-info span { display: block; font-size: 9px; color: var(--muted); }
-    .profile-info strong {
-      display: block;
-      font-size: 12px;
-      max-width: 70px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+
+    .profile-info {
+
+      text-align: right;
+
     }
+
+
+    .profile-info span {
+
+      display: block;
+
+      font-size: 10px;
+
+      color: var(--muted);
+
+    }
+
+
+    .profile-info strong {
+
+      display: block;
+
+      font-size: 13px;
+
+      max-width: 90px;
+
+      overflow: hidden;
+
+      text-overflow: ellipsis;
+
+      white-space: nowrap;
+
+    }
+
+
+    /* ============================================
+       CONTENT
+    ============================================ */
 
     .content {
+
       flex: 1 1 auto;
+
       overflow-y: auto;
+
       overflow-x: hidden;
-      padding: 16px 16px 8px;
+
+      padding:
+        20px 18px 25px;
+
       -webkit-overflow-scrolling: touch;
+
       min-height: 0;
+
     }
 
-    .screen { display: none; }
-    .screen.active {
-      display: block;
-      animation: fadeIn 0.25s ease;
+
+    /* ============================================
+       SCREENS
+    ============================================ */
+
+    .screen {
+
+      display: none;
+
     }
+
+
+    .screen.active {
+
+      display: block;
+
+      animation:
+        fadeIn .25s ease;
+
+    }
+
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+
+      from {
+
+        opacity: 0;
+
+        transform:
+          translateY(8px);
+
+      }
+
+      to {
+
+        opacity: 1;
+
+        transform:
+          translateY(0);
+
+      }
+
     }
 
-    .bottom-nav {
-      flex-shrink: 0;
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      padding: 6px 8px;
-      padding-bottom: max(8px, env(safe-area-inset-bottom));
-      background: #ffffff;
-      min-height: 64px;
-      box-shadow: 0 -4px 25px rgba(30, 35, 80, .08);
-      border-top: 1px solid rgba(0,0,0,0.03);
-      gap: 2px;
-    }
 
-    .nav-item {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 4px 8px;
-      border-radius: 14px;
-      background: transparent;
-      color: #999db5;
-      min-height: 48px;
-      max-width: 120px;
-      transition: background 0.2s;
-      touch-action: manipulation;
-    }
-
-    .nav-item span { font-size: 20px; line-height: 1; }
-    .nav-item small { font-size: 9px; margin-top: 2px; font-weight: 500; }
-    .nav-item.active {
-      color: var(--primary);
-      background: #f0f0ff;
-    }
+    /* ============================================
+       WELCOME
+    ============================================ */
 
     .welcome {
+
       display: flex;
+
       align-items: center;
+
       justify-content: space-between;
-      margin-bottom: 16px;
+
+      margin-bottom: 18px;
+
     }
+
 
     .small-title {
-      font-size: 10px;
+
+      font-size: 11px;
+
       font-weight: bold;
+
       letter-spacing: 1px;
+
       color: var(--muted);
-      text-transform: uppercase;
+
     }
 
-    .welcome h1 { font-size: 22px; margin-top: 2px; line-height: 1.2; }
+
+    .welcome h1 {
+
+      margin-top: 5px;
+
+      font-size: 26px;
+
+      line-height: 1.15;
+
+    }
+
 
     .rocket-animation {
-      font-size: 40px;
-      animation: rocketFloat 2s ease-in-out infinite;
+
+      font-size: 48px;
+
+      animation:
+        rocketFloat 2s ease-in-out infinite;
+
     }
+
 
     @keyframes rocketFloat {
-      0%, 100% { transform: translateY(0) rotate(-5deg); }
-      50% { transform: translateY(-8px) rotate(5deg); }
+
+      0%,
+      100% {
+
+        transform:
+          translateY(0) rotate(-5deg);
+
+      }
+
+      50% {
+
+        transform:
+          translateY(-9px) rotate(5deg);
+
+      }
+
     }
+
+
+    /* ============================================
+       BALANCE
+    ============================================ */
 
     .balance-card {
-      padding: 20px 18px;
-      border-radius: 20px;
+
+      padding:
+        24px 21px;
+
+      border-radius: 24px;
+
       color: white;
-      background: linear-gradient(135deg, #5959f7, #7c68ff);
-      box-shadow: 0 12px 30px rgba(91, 91, 247, .25);
+
+      background:
+        linear-gradient(135deg,
+          #5959f7,
+          #7c68ff);
+
+      box-shadow:
+        0 15px 35px rgba(91, 91, 247, .28);
+
     }
+
 
     .balance-header {
+
       display: flex;
+
       justify-content: space-between;
+
       align-items: center;
-      font-size: 13px;
+
+      font-size: 14px;
+
       opacity: .9;
+
     }
+
 
     .eye-button {
-      background: transparent;
-      font-size: 18px;
-      padding: 5px;
-      min-width: 40px;
-      min-height: 40px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-      color: white;
-    }
 
-    .eye-button:active { background: rgba(255,255,255,0.15); }
-
-    .balance {
-      font-size: 34px;
-      font-weight: 800;
-      margin: 10px 0 12px;
-      letter-spacing: -1px;
-    }
-
-    .balance-footer {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-      opacity: .8;
-    }
-
-    .cards-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 14px;
-    }
-
-    .action-card {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 14px 16px;
-      background: white;
-      border-radius: 18px;
-      box-shadow: 0 5px 18px rgba(30, 35, 80, .07);
-      min-height: 100px;
-      text-align: left;
-      color: var(--text);
-      transition: transform .12s;
-      width: 100%;
-    }
-
-    .action-card:active { transform: scale(.97); }
-
-    .action-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 13px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      flex-shrink: 0;
-    }
-
-    .investment-card .action-icon { background: #e9ebff; }
-    .pix-card .action-icon { background: #e5fff4; }
-
-    .action-card span { display: block; font-size: 10px; color: var(--muted); }
-    .action-card strong { display: block; font-size: 16px; margin-top: 2px; }
-    .arrow { margin-left: auto; font-size: 18px; color: var(--muted); }
-
-    .xp-card {
-      background: white;
-      border-radius: 18px;
-      padding: 16px 18px;
-      margin-top: 14px;
-      box-shadow: 0 5px 18px rgba(30, 35, 80, .07);
-    }
-
-    .xp-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .xp-top span { display: block; font-size: 10px; color: var(--muted); }
-    .xp-top strong { display: block; font-size: 16px; margin-top: 2px; }
-    .xp-top > div:last-child { font-size: 12px; font-weight: bold; color: var(--primary); }
-
-    .xp-bar, .goal-bar {
-      height: 8px;
-      background: #ececff;
-      border-radius: 20px;
-      margin-top: 10px;
-      overflow: hidden;
-    }
-
-    .xp-progress {
-      width: 0%;
-      height: 100%;
-      border-radius: 20px;
-      background: linear-gradient(90deg, #6868ff, #9a75ff);
-      transition: width 1s ease;
-    }
-
-    .goal-progress {
-      width: 0%;
-      height: 100%;
-      border-radius: 20px;
-      background: linear-gradient(90deg, #ffc928, #ff9f1c);
-      transition: width 1s ease;
-    }
-
-    .xp-bottom {
-      display: flex;
-      justify-content: space-between;
-      font-size: 9px;
-      color: var(--muted);
-      margin-top: 6px;
-    }
-
-    .goal-card {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      background: white;
-      border-radius: 18px;
-      padding: 16px 18px;
-      margin-top: 14px;
-      box-shadow: 0 5px 18px rgba(30, 35, 80, .07);
-    }
-
-    .goal-icon { font-size: 28px; flex-shrink: 0; }
-    .goal-content { flex: 1; min-width: 0; }
-    .goal-header {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-    }
-    .goal-header span { font-weight: bold; color: var(--primary); }
-    .goal-content > span {
-      display: block;
-      font-size: 10px;
-      color: var(--muted);
-      margin-top: 5px;
-    }
-
-    .screen-title {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .screen-title > div {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .screen-title h2 { font-size: 20px; }
-
-    .back-button {
       width: 40px;
       height: 40px;
-      border-radius: 12px;
-      background: white;
-      font-size: 18px;
+
       display: flex;
+
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(30, 35, 80, .06);
-      flex-shrink: 0;
+
+      border-radius: 50%;
+
+      background:
+        transparent;
+
+      color: white;
+
+      font-size: 20px;
+
     }
 
-    .back-button:active { transform: scale(.93); }
 
-    .investment-item {
-      background: white;
-      border-radius: 18px;
-      padding: 16px 18px;
-      margin-bottom: 11px;
-      box-shadow: 0 5px 18px rgba(30, 35, 80, .07);
+    .balance {
+
+      margin:
+        13px 0;
+
+      font-size: 38px;
+
+      font-weight: 800;
+
+      letter-spacing: -1px;
+
+      line-height: 1.1;
+
     }
 
-    .investment-header {
+
+    .balance-footer {
+
       display: flex;
+
       justify-content: space-between;
-      align-items: flex-start;
+
       gap: 10px;
-    }
 
-    .investment-name { font-size: 16px; font-weight: bold; }
-    .investment-type { font-size: 10px; color: var(--muted); margin-top: 2px; }
-    .investment-value { font-size: 18px; font-weight: bold; white-space: nowrap; }
-
-    .investment-data {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
-    .investment-data div {
-      background: #f6f7ff;
-      border-radius: 11px;
-      padding: 10px 12px;
-    }
-
-    .investment-data span { display: block; font-size: 9px; color: var(--muted); }
-    .investment-data strong { display: block; font-size: 13px; margin-top: 2px; }
-
-    .pix-intro {
-      text-align: center;
-      padding: 16px 10px;
-    }
-
-    .big-icon {
-      font-size: 60px;
-      animation: rocketFloat 2s infinite;
-    }
-
-    .pix-intro h2 { font-size: 20px; margin-top: 8px; }
-    .pix-intro p { font-size: 12px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
-
-    .amount-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .amount-grid button {
-      height: 60px;
-      border-radius: 16px;
-      background: white;
-      color: var(--primary);
-      font-size: 17px;
-      font-weight: bold;
-      box-shadow: 0 5px 18px rgba(30, 35, 80, .07);
-      min-height: 44px;
-      transition: all 0.2s;
-      position: relative;
-    }
-
-    .amount-grid button:active { transform: scale(.96); }
-    
-    .amount-grid button.selected {
-      background: var(--primary);
-      color: white;
-      box-shadow: 0 5px 20px rgba(91, 91, 247, 0.4);
-    }
-
-    .amount-grid button.selected::after {
-      content: ' ✓';
-      font-size: 18px;
-    }
-
-    .custom-amount { margin-top: 14px; }
-    .custom-amount label {
-      display: block;
       font-size: 11px;
-      color: var(--muted);
-      margin-bottom: 6px;
+
+      opacity: .8;
+
     }
 
-    .custom-amount input {
-      width: 100%;
-      height: 50px;
-      border: 2px solid transparent;
-      border-radius: 14px;
-      padding: 0 14px;
-      font-size: 17px;
-      background: white;
-      outline: none;
-      -webkit-appearance: none;
-      transition: border-color 0.2s;
-    }
 
-    .custom-amount input:focus { border-color: var(--primary); }
-    .custom-amount input.active { border-color: var(--primary); }
+    /* ============================================
+       ACTION CARDS
+    ============================================ */
 
-    .primary-button {
-      width: 100%;
-      height: 52px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #5b5bf7, #806aff);
-      color: white;
-      font-size: 14px;
-      font-weight: bold;
+    .cards-grid {
+
+      display: grid;
+
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+      gap: 13px;
+
       margin-top: 16px;
-      box-shadow: 0 8px 22px rgba(91,91,247,.28);
-      min-height: 44px;
-      transition: all 0.2s;
+
     }
 
-    .primary-button:active { transform: scale(.98); }
-    .primary-button:disabled { opacity: 0.6; transform: none; }
 
-    .achievement {
+    .action-card {
+
+      width: 100%;
+
+      min-height: 120px;
+
+      padding: 17px;
+
       display: flex;
+
       align-items: center;
-      gap: 12px;
+
+      gap: 10px;
+
+      text-align: left;
+
+      color: var(--text);
+
       background: white;
-      border-radius: 16px;
-      padding: 14px 16px;
-      margin-bottom: 10px;
-      box-shadow: 0 4px 14px rgba(30, 35, 80, .05);
+
+      border-radius: 20px;
+
+      box-shadow:
+        0 7px 20px rgba(30, 35, 80, .07);
+
     }
 
-    .achievement-icon {
+
+    .action-icon {
+
+      width: 46px;
+      height: 46px;
+
+      flex-shrink: 0;
+
+      border-radius: 15px;
+
+      display: flex;
+
+      align-items: center;
+      justify-content: center;
+
+      font-size: 23px;
+
+    }
+
+
+    .investment-card .action-icon {
+
+      background: #e9ebff;
+
+    }
+
+
+    .pix-card .action-icon {
+
+      background: #e5fff4;
+
+    }
+
+
+    .action-card span {
+
+      display: block;
+
+      font-size: 11px;
+
+      color: var(--muted);
+
+    }
+
+
+    .action-card strong {
+
+      display: block;
+
+      margin-top: 5px;
+
+      font-size: 18px;
+
+    }
+
+
+    .arrow {
+
+      margin-left: auto;
+
+      font-size: 19px;
+
+      color: var(--muted);
+
+    }
+
+
+    /* ============================================
+       XP
+    ============================================ */
+
+    .xp-card {
+
+      margin-top: 16px;
+
+      padding: 19px;
+
+      border-radius: 20px;
+
+      background: white;
+
+      box-shadow:
+        0 7px 20px rgba(30, 35, 80, .07);
+
+    }
+
+
+    .xp-top {
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+    }
+
+
+    .xp-top span {
+
+      display: block;
+
+      font-size: 11px;
+
+      color: var(--muted);
+
+    }
+
+
+    .xp-top strong {
+
+      display: block;
+
+      margin-top: 3px;
+
+      font-size: 18px;
+
+    }
+
+
+    .xp-top>div:last-child {
+
+      font-size: 13px;
+
+      font-weight: bold;
+
+      color: var(--primary);
+
+    }
+
+
+    .xp-bar,
+    .goal-bar {
+
+      height: 10px;
+
+      margin-top: 13px;
+
+      overflow: hidden;
+
+      border-radius: 20px;
+
+      background: #ececff;
+
+    }
+
+
+    .xp-progress {
+
+      width: 0%;
+
+      height: 100%;
+
+      border-radius: 20px;
+
+      background:
+        linear-gradient(90deg,
+          #6868ff,
+          #9a75ff);
+
+      transition:
+        width 1s ease;
+
+    }
+
+
+    .xp-bottom {
+
+      display: flex;
+
+      justify-content: space-between;
+
+      gap: 10px;
+
+      margin-top: 8px;
+
+      font-size: 10px;
+
+      color: var(--muted);
+
+    }
+
+
+    /* ============================================
+       META
+    ============================================ */
+
+    .goal-card {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 14px;
+
+      margin-top: 16px;
+
+      padding: 19px;
+
+      border-radius: 20px;
+
+      background: white;
+
+      box-shadow:
+        0 7px 20px rgba(30, 35, 80, .07);
+
+    }
+
+
+    .goal-icon {
+
+      font-size: 31px;
+
+      flex-shrink: 0;
+
+    }
+
+
+    .goal-content {
+
+      flex: 1;
+
+      min-width: 0;
+
+    }
+
+
+    .goal-header {
+
+      display: flex;
+
+      justify-content: space-between;
+
+      gap: 10px;
+
+      font-size: 12px;
+
+    }
+
+
+    .goal-header span {
+
+      font-weight: bold;
+
+      color: var(--primary);
+
+    }
+
+
+    .goal-progress {
+
+      width: 0%;
+
+      height: 100%;
+
+      border-radius: 20px;
+
+      background:
+        linear-gradient(90deg,
+          #ffc928,
+          #ff9f1c);
+
+      transition:
+        width 1s ease;
+
+    }
+
+
+    .goal-content>span {
+
+      display: block;
+
+      margin-top: 7px;
+
+      font-size: 10px;
+
+      color: var(--muted);
+
+    }
+
+
+    /* ============================================
+       SCREEN TITLE
+    ============================================ */
+
+    .screen-title {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 12px;
+
+      margin-bottom: 20px;
+
+    }
+
+
+    .screen-title>div {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 8px;
+
+    }
+
+
+    .screen-title h2 {
+
+      font-size: 22px;
+
+    }
+
+
+    .back-button {
+
       width: 44px;
       height: 44px;
-      border-radius: 13px;
+
+      flex-shrink: 0;
+
+      border-radius: 14px;
+
+      background: white;
+
+      font-size: 21px;
+
+      box-shadow:
+        0 5px 15px rgba(30, 35, 80, .06);
+
+    }
+
+
+    /* ============================================
+       INVESTMENTS
+    ============================================ */
+
+    .investment-item {
+
+      padding: 19px;
+
+      margin-bottom: 12px;
+
+      border-radius: 20px;
+
+      background: white;
+
+      box-shadow:
+        0 7px 20px rgba(30, 35, 80, .07);
+
+    }
+
+
+    .investment-header {
+
       display: flex;
+
+      justify-content: space-between;
+
+      align-items: flex-start;
+
+      gap: 12px;
+
+    }
+
+
+    .investment-name {
+
+      font-size: 18px;
+
+      font-weight: bold;
+
+    }
+
+
+    .investment-type {
+
+      margin-top: 4px;
+
+      font-size: 10px;
+
+      color: var(--muted);
+
+    }
+
+
+    .investment-value {
+
+      font-size: 20px;
+
+      font-weight: bold;
+
+      white-space: nowrap;
+
+    }
+
+
+    .investment-data {
+
+      display: grid;
+
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+      gap: 9px;
+
+      margin-top: 17px;
+
+    }
+
+
+    .investment-data div {
+
+      padding: 11px;
+
+      border-radius: 12px;
+
+      background: #f6f7ff;
+
+    }
+
+
+    .investment-data span {
+
+      display: block;
+
+      font-size: 9px;
+
+      color: var(--muted);
+
+    }
+
+
+    .investment-data strong {
+
+      display: block;
+
+      margin-top: 4px;
+
+      font-size: 13px;
+
+    }
+
+
+    /* ============================================
+       PIX
+    ============================================ */
+
+    .pix-intro {
+
+      text-align: center;
+
+      padding:
+        20px 10px;
+
+    }
+
+
+    .big-icon {
+
+      font-size: 70px;
+
+      animation:
+        rocketFloat 2s infinite;
+
+    }
+
+
+    .pix-intro h2 {
+
+      margin-top: 10px;
+
+      font-size: 23px;
+
+    }
+
+
+    .pix-intro p {
+
+      margin-top: 7px;
+
+      color: var(--muted);
+
+      font-size: 12px;
+
+      line-height: 1.5;
+
+    }
+
+
+    .amount-grid {
+
+      display: grid;
+
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+      gap: 12px;
+
+    }
+
+
+    .amount-grid button {
+
+      height: 70px;
+
+      border-radius: 19px;
+
+      background: white;
+
+      color: var(--primary);
+
+      font-size: 18px;
+
+      font-weight: bold;
+
+      box-shadow:
+        0 7px 20px rgba(30, 35, 80, .07);
+
+    }
+
+
+    .amount-grid button.selected {
+
+      color: white;
+
+      background: var(--primary);
+
+      box-shadow:
+        0 8px 22px rgba(91, 91, 247, .35);
+
+    }
+
+
+    .custom-amount {
+
+      margin-top: 17px;
+
+    }
+
+
+    .custom-amount label {
+
+      display: block;
+
+      margin-bottom: 7px;
+
+      font-size: 11px;
+
+      color: var(--muted);
+
+    }
+
+
+    .custom-amount input {
+
+      width: 100%;
+
+      height: 55px;
+
+      padding:
+        0 16px;
+
+      border:
+        2px solid transparent;
+
+      border-radius: 16px;
+
+      background: white;
+
+      font-size: 18px;
+
+      -webkit-appearance: none;
+
+    }
+
+
+    .custom-amount input:focus,
+    .custom-amount input.active {
+
+      border-color:
+        var(--primary);
+
+    }
+
+
+    .primary-button {
+
+      width: 100%;
+
+      height: 58px;
+
+      margin-top: 18px;
+
+      border-radius: 18px;
+
+      color: white;
+
+      background:
+        linear-gradient(135deg,
+          #5b5bf7,
+          #806aff);
+
+      font-size: 14px;
+
+      font-weight: bold;
+
+      box-shadow:
+        0 10px 25px rgba(91, 91, 247, .3);
+
+    }
+
+
+    .primary-button:disabled {
+
+      opacity: .6;
+
+      transform: none;
+
+    }
+
+
+    /* ============================================
+       ACHIEVEMENTS
+    ============================================ */
+
+    .achievement {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 14px;
+
+      padding: 17px;
+
+      margin-bottom: 10px;
+
+      border-radius: 19px;
+
+      background: white;
+
+      box-shadow:
+        0 5px 15px rgba(30, 35, 80, .05);
+
+    }
+
+
+    .achievement-icon {
+
+      width: 49px;
+      height: 49px;
+
+      flex-shrink: 0;
+
+      border-radius: 15px;
+
+      display: flex;
+
       align-items: center;
       justify-content: center;
-      font-size: 22px;
+
+      font-size: 24px;
+
       background: #fff3c7;
-      flex-shrink: 0;
+
     }
 
-    .achievement.locked { opacity: .4; }
-    .achievement strong { display: block; font-size: 13px; }
-    .achievement p { display: block; font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+    .achievement.locked {
+
+      opacity: .45;
+
+    }
+
+
+    .achievement strong {
+
+      display: block;
+
+      font-size: 13px;
+
+    }
+
+
+    .achievement p {
+
+      margin-top: 4px;
+
+      font-size: 10px;
+
+      color: var(--muted);
+
+    }
+
+
+    /* ============================================
+       BOTTOM NAV
+    ============================================ */
+
+    .bottom-nav {
+
+      flex-shrink: 0;
+
+      display: flex;
+
+      justify-content: space-around;
+
+      align-items: center;
+
+      gap: 4px;
+
+      padding:
+        7px max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+
+      background: white;
+
+      min-height: 76px;
+
+      box-shadow:
+        0 -8px 30px rgba(30, 35, 80, .1);
+
+      z-index: 20;
+
+    }
+
+
+    .nav-item {
+
+      flex: 1;
+
+      min-height: 58px;
+
+      max-width: 130px;
+
+      border-radius: 16px;
+
+      background: transparent;
+
+      color: #999db5;
+
+      display: flex;
+
+      flex-direction: column;
+
+      align-items: center;
+
+      justify-content: center;
+
+      gap: 3px;
+
+    }
+
+
+    .nav-item span {
+
+      font-size: 22px;
+
+      line-height: 1;
+
+    }
+
+
+    .nav-item small {
+
+      font-size: 10px;
+
+    }
+
+
+    .nav-item.active {
+
+      color: var(--primary);
+
+      background: #f0f0ff;
+
+    }
+
+
+    /* ============================================
+       TOAST
+    ============================================ */
 
     .toast {
+
       position: fixed;
+
       left: 50%;
-      bottom: calc(76px + env(safe-area-inset-bottom));
-      transform: translate(-50%, 20px);
-      padding: 12px 20px;
+
+      bottom:
+        calc(90px + env(safe-area-inset-bottom));
+
+      transform:
+        translate(-50%, 20px);
+
+      padding:
+        13px 20px;
+
       border-radius: 50px;
-      background: #22253b;
+
       color: white;
+
+      background: #22253b;
+
       font-size: 12px;
+
       font-weight: bold;
+
       opacity: 0;
+
       pointer-events: none;
+
       transition: .3s;
+
       z-index: 100;
+
       white-space: nowrap;
-      max-width: calc(100% - 30px);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+
+      max-width:
+        calc(100% - 30px);
+
+      box-shadow:
+        0 10px 30px rgba(0, 0, 0, .2);
+
     }
+
 
     .toast.show {
+
       opacity: 1;
-      transform: translate(-50%, 0);
+
+      transform:
+        translate(-50%, 0);
+
     }
+
+
+    /* ============================================
+       CELEBRATION
+    ============================================ */
 
     .celebration {
+
       position: fixed;
+
       inset: 0;
+
       pointer-events: none;
+
       z-index: 200;
+
       overflow: hidden;
+
     }
+
 
     .coin {
+
       position: absolute;
-      font-size: 26px;
-      animation: coinFall 1.5s ease-out forwards;
+
+      font-size: 28px;
+
+      animation:
+        coinFall 1.5s ease-out forwards;
+
     }
+
 
     @keyframes coinFall {
+
       from {
-        transform: translateY(-100px) rotate(0deg);
+
+        transform:
+          translateY(-100px) rotate(0deg);
+
         opacity: 1;
+
       }
+
       to {
-        transform: translateY(100vh) rotate(720deg);
+
+        transform:
+          translateY(100vh) rotate(720deg);
+
         opacity: 0;
+
       }
+
     }
+
+
+    /* ============================================
+       LOADING
+    ============================================ */
 
     .loading {
+
       padding: 40px 20px;
+
       text-align: center;
+
       color: var(--muted);
+
       font-size: 13px;
+
     }
 
-    @media (max-width: 380px) {
-      .topbar { min-height: 56px; padding: 8px 12px; }
-      .brand-icon { width: 34px; height: 34px; font-size: 17px; }
-      .brand strong { font-size: 14px; }
-      .brand span { font-size: 9px; }
-      .profile-info { display: none; }
-      .avatar { width: 34px; height: 34px; font-size: 17px; }
-      .content { padding: 12px 12px 8px; }
-      .welcome h1 { font-size: 19px; }
-      .rocket-animation { font-size: 34px; }
-      .balance { font-size: 28px; }
-      .balance-card { padding: 16px 14px; }
-      .action-card { min-height: 84px; padding: 12px 14px; }
-      .action-icon { width: 38px; height: 38px; font-size: 19px; }
-      .action-card strong { font-size: 14px; }
-      .arrow { display: none; }
-      .cards-grid { gap: 8px; }
-      .bottom-nav { min-height: 56px; }
-      .nav-item { min-height: 44px; }
-      .nav-item span { font-size: 18px; }
-      .nav-item small { font-size: 8px; }
-      .sound-toggle { top: 68px; right: 12px; width: 36px; height: 36px; font-size: 16px; }
-    }
 
-    @media (min-width: 600px) {
-      body {
-        background: #e8ebf5;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 20px;
-      }
-      
-      #app {
-        max-width: 480px;
-        border-radius: 28px;
-        box-shadow: 0 20px 60px rgba(0,0,0,0.12);
-        height: 90vh;
-        height: 90dvh;
-        max-height: 850px;
-      }
-      
-      .topbar { border-radius: 28px 28px 0 0; }
-      .bottom-nav { border-radius: 0 0 28px 28px; }
-    }
+    /* ============================================
+       IPHONE PEQUENO
+    ============================================ */
 
-    @media (prefers-reduced-motion: reduce) {
-      .rocket-animation, .coin, .screen {
-        animation: none !important;
-      }
-      .action-card:active, button:active {
-        transform: none !important;
-      }
-    }
+    @media (max-width:380px) {
 
-    @supports (padding: max(0px)) {
       .topbar {
-        padding-top: max(12px, env(safe-area-inset-top));
-        padding-left: max(16px, env(safe-area-inset-left));
-        padding-right: max(16px, env(safe-area-inset-right));
+
+        min-height: 62px;
+
+        padding-left: 12px;
+
+        padding-right: 12px;
+
       }
+
+
+      .brand-icon {
+
+        width: 38px;
+        height: 38px;
+
+        font-size: 19px;
+
+      }
+
+
+      .brand strong {
+
+        font-size: 15px;
+
+      }
+
+
+      .profile-info {
+
+        display: none;
+
+      }
+
+
+      .avatar {
+
+        width: 38px;
+        height: 38px;
+
+        font-size: 20px;
+
+      }
+
+
+      .content {
+
+        padding:
+          17px 13px 22px;
+
+      }
+
+
+      .welcome h1 {
+
+        font-size: 22px;
+
+      }
+
+
+      .rocket-animation {
+
+        font-size: 42px;
+
+      }
+
+
+      .balance {
+
+        font-size: 32px;
+
+      }
+
+
+      .balance-card {
+
+        padding:
+          21px 18px;
+
+      }
+
+
+      .action-card {
+
+        min-height: 108px;
+
+        padding: 13px;
+
+        gap: 7px;
+
+      }
+
+
+      .action-icon {
+
+        width: 41px;
+        height: 41px;
+
+        font-size: 20px;
+
+      }
+
+
+      .action-card strong {
+
+        font-size: 16px;
+
+      }
+
+
+      .arrow {
+
+        display: none;
+
+      }
+
+
+      .cards-grid {
+
+        gap: 9px;
+
+      }
+
+    }
+
+
+    /* ============================================
+       DESKTOP
+    ============================================ */
+
+    @media (min-width:600px) {
+
+      body {
+
+        background: #e8ebf5;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        padding: 20px;
+
+      }
+
+
+      #app {
+
+        max-width: 520px;
+
+        height: 90vh;
+
+        height: 90dvh;
+
+        max-height: 850px;
+
+        border-radius: 28px;
+
+        box-shadow:
+          0 20px 60px rgba(0, 0, 0, .12);
+
+      }
+
+
+      .topbar {
+
+        border-radius:
+          28px 28px 0 0;
+
+      }
+
+
       .bottom-nav {
-        padding-bottom: max(8px, env(safe-area-inset-bottom));
-        padding-left: max(8px, env(safe-area-inset-left));
-        padding-right: max(8px, env(safe-area-inset-right));
+
+        border-radius:
+          0 0 28px 28px;
+
       }
+
+    }
+
+
+    /* ============================================
+       REDUZIR ANIMAÇÕES
+    ============================================ */
+
+    @media (prefers-reduced-motion:reduce) {
+
+      .rocket-animation,
+      .coin,
+      .screen {
+
+        animation: none !important;
+
+      }
+
+      button:active {
+
+        transform: none !important;
+
+      }
+
     }
   </style>
+
 </head>
+
 
 <body>
 
-<!-- BOTÃO DE CONTROLE DE SOM -->
-<button class="sound-toggle" id="soundToggle" onclick="toggleSound()" title="Ligar/Desligar som">
-  🔊
-</button>
 
-<div id="app">
+  <!-- =========================================
+       SOM
+  ========================================== -->
 
-  <!-- HEADER -->
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-icon">🚀</div>
-      <div>
-        <strong>KidsBank</strong>
-        <span>Meu banco</span>
-      </div>
-    </div>
-    <div class="profile">
-      <div class="avatar">👦</div>
-      <div class="profile-info">
-        <span>Olá!</span>
-        <strong id="userName">...</strong>
-      </div>
-    </div>
-  </header>
+  <button class="sound-toggle" id="soundToggle" onclick="toggleSound()" title="Ligar/Desligar som">
+    🔊
+  </button>
 
-  <!-- CONTEÚDO -->
-  <main class="content">
 
-    <!-- HOME -->
-    <section id="screen-home" class="screen active">
-      <div class="welcome">
+  <div id="app">
+
+
+    <!-- =========================================
+         HEADER
+    ========================================== -->
+
+    <header class="topbar">
+
+      <div class="brand">
+
+        <div class="brand-icon">
+          🚀
+        </div>
+
         <div>
-          <span class="small-title">SEU DINHEIRO</span>
-          <h1>Está trabalhando! 🚀</h1>
+
+          <strong>
+            KidsBank
+          </strong>
+
+          <span>
+            Meu banco
+          </span>
+
         </div>
-        <div class="rocket-animation">🚀</div>
+
       </div>
 
-      <!-- SALDO -->
-      <div class="balance-card">
-        <div class="balance-header">
-          <span>💰 Meu saldo</span>
-          <button class="eye-button" onclick="toggleBalance()">👁️</button>
+
+      <div class="profile">
+
+        <div class="avatar">
+          👦
         </div>
-        <div id="balance" class="balance">R$ 0,00</div>
-        <div class="balance-footer">
-          <span>Dinheiro disponível</span>
-          <span id="balanceStatus">🟢 Tudo certo!</span>
+
+        <div class="profile-info">
+
+          <span>
+            Olá!
+          </span>
+
+          <!-- NOME VINDO DO BACKEND -->
+
+          <strong id="userName">
+            ...
+          </strong>
+
         </div>
+
       </div>
 
-      <!-- CARDS -->
-      <div class="cards-grid">
-        <button class="action-card investment-card" onclick="navigate('investimentos')">
-          <div class="action-icon">📈</div>
+    </header>
+
+
+    <!-- =========================================
+         CONTEÚDO
+    ========================================== -->
+
+    <main class="content">
+
+
+      <!-- =======================================
+           HOME
+      ======================================== -->
+
+      <section id="screen-home" class="screen active">
+
+        <div class="welcome">
+
           <div>
-            <span>Meus investimentos</span>
-            <strong id="investmentCount">0</strong>
+
+            <span class="small-title">
+              SEU DINHEIRO
+            </span>
+
+            <h1>
+              Está trabalhando! 🚀
+            </h1>
+
           </div>
-          <div class="arrow">→</div>
+
+          <div class="rocket-animation">
+            🚀
+          </div>
+
+        </div>
+
+
+        <!-- SALDO -->
+
+        <div class="balance-card">
+
+          <div class="balance-header">
+
+            <span>
+              💰 Meu saldo
+            </span>
+
+            <button class="eye-button" onclick="toggleBalance()">
+              👁️
+            </button>
+
+          </div>
+
+
+          <div id="balance" class="balance">
+            R$ 0,00
+          </div>
+
+
+          <div class="balance-footer">
+
+            <span>
+              Dinheiro disponível
+            </span>
+
+            <span id="balanceStatus">
+              🟢 Tudo certo!
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <!-- CARDS -->
+
+        <div class="cards-grid">
+
+
+          <button class="action-card investment-card" onclick="navigate('investimentos')">
+
+            <div class="action-icon">
+              📈
+            </div>
+
+            <div>
+
+              <span>
+                Meus investimentos
+              </span>
+
+              <strong id="investmentCount">
+                0
+              </strong>
+
+            </div>
+
+            <div class="arrow">
+              →
+            </div>
+
+          </button>
+
+
+          <button class="action-card pix-card" onclick="navigate('pix')">
+
+            <div class="action-icon">
+              💸
+            </div>
+
+            <div>
+
+              <span>
+                Colocar dinheiro
+              </span>
+
+              <strong>
+                PIX
+              </strong>
+
+            </div>
+
+            <div class="arrow">
+              →
+            </div>
+
+          </button>
+
+
+        </div>
+
+
+        <!-- XP -->
+
+        <div class="xp-card">
+
+          <div class="xp-top">
+
+            <div>
+
+              <span>
+                ⭐ Meu nível
+              </span>
+
+              <strong id="level">
+                Nível 1
+              </strong>
+
+            </div>
+
+            <div id="xpValue">
+              0 XP
+            </div>
+
+          </div>
+
+
+          <div class="xp-bar">
+
+            <div id="xpProgress" class="xp-progress"></div>
+
+          </div>
+
+
+          <div class="xp-bottom">
+
+            <span>
+              Continue aprendendo!
+            </span>
+
+            <span id="nextLevel">
+              Próximo nível
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <!-- META -->
+
+        <div class="goal-card">
+
+          <div class="goal-icon">
+            🎯
+          </div>
+
+          <div class="goal-content">
+
+            <div class="goal-header">
+
+              <strong>
+                Minha primeira meta
+              </strong>
+
+              <span id="goalPercent">
+                0%
+              </span>
+
+            </div>
+
+
+            <div class="goal-bar">
+
+              <div id="goalProgress" class="goal-progress"></div>
+
+            </div>
+
+
+            <span id="goalText">
+              R$ 0 de R$ 100
+            </span>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- =======================================
+           INVESTIMENTOS
+      ======================================== -->
+
+      <section id="screen-investimentos" class="screen">
+
+        <div class="screen-title">
+
+          <button class="back-button" onclick="navigate('home')">
+            ←
+          </button>
+
+          <div>
+
+            <span>
+              📈
+            </span>
+
+            <h2>
+              Meus investimentos
+            </h2>
+
+          </div>
+
+        </div>
+
+
+        <div id="investmentsList">
+
+          <div class="loading">
+            🚀 Carregando...
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- =======================================
+           PIX
+      ======================================== -->
+
+      <section id="screen-pix" class="screen">
+
+        <div class="screen-title">
+
+          <button class="back-button" onclick="navigate('home')">
+            ←
+          </button>
+
+          <div>
+
+            <span>
+              💸
+            </span>
+
+            <h2>
+              Colocar dinheiro
+            </h2>
+
+          </div>
+
+        </div>
+
+
+        <div class="pix-intro">
+
+          <div class="big-icon">
+            💰
+          </div>
+
+          <h2>
+            Abasteça seu banco!
+          </h2>
+
+          <p>
+            Escolha quanto você quer colocar
+            no seu KidsBank.
+          </p>
+
+        </div>
+
+
+        <div class="amount-grid">
+
+          <button data-value="5" onclick="selectAmount(5)">
+            R$ 5
+          </button>
+
+          <button data-value="10" onclick="selectAmount(10)">
+            R$ 10
+          </button>
+
+          <button data-value="20" onclick="selectAmount(20)">
+            R$ 20
+          </button>
+
+          <button data-value="50" onclick="selectAmount(50)">
+            R$ 50
+          </button>
+
+        </div>
+
+
+        <div class="custom-amount">
+
+          <label>
+            Outro valor
+          </label>
+
+          <input id="customAmount" type="number" min="0.01" step="0.01" placeholder="R$ 0,00"
+            oninput="selectCustomAmount(this.value)">
+
+        </div>
+
+
+        <button id="pixButton" class="primary-button" onclick="processPix()">
+          💸 CONFIRMAR PIX
         </button>
-        <button class="action-card pix-card" onclick="navigate('pix')">
-          <div class="action-icon">💸</div>
+
+      </section>
+
+
+      <!-- =======================================
+           CONQUISTAS
+      ======================================== -->
+
+      <section id="screen-conquistas" class="screen">
+
+        <div class="screen-title">
+
+          <button class="back-button" onclick="navigate('home')">
+            ←
+          </button>
+
           <div>
-            <span>Colocar dinheiro</span>
-            <strong>PIX</strong>
+
+            <span>
+              🏆
+            </span>
+
+            <h2>
+              Minhas conquistas
+            </h2>
+
           </div>
-          <div class="arrow">→</div>
-        </button>
-      </div>
 
-      <!-- XP -->
-      <div class="xp-card">
-        <div class="xp-top">
-          <div>
-            <span>⭐ Meu nível</span>
-            <strong id="level">Nível 1</strong>
+        </div>
+
+
+        <div id="achievementsList">
+
+          <div class="loading">
+            ⭐ Carregando...
           </div>
-          <div id="xpValue">0 XP</div>
+
         </div>
-        <div class="xp-bar">
-          <div id="xpProgress" class="xp-progress"></div>
-        </div>
-        <div class="xp-bottom">
-          <span>Continue aprendendo!</span>
-          <span id="nextLevel">Próximo nível</span>
-        </div>
-      </div>
-
-      <!-- META -->
-      <div class="goal-card">
-        <div class="goal-icon">🎯</div>
-        <div class="goal-content">
-          <div class="goal-header">
-            <strong>Minha primeira meta</strong>
-            <span id="goalPercent">0%</span>
-          </div>
-          <div class="goal-bar">
-            <div id="goalProgress" class="goal-progress"></div>
-          </div>
-          <span id="goalText">R$ 0 de R$ 100</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- INVESTIMENTOS -->
-    <section id="screen-investimentos" class="screen">
-      <div class="screen-title">
-        <button class="back-button" onclick="navigate('home')">←</button>
-        <div>
-          <span>📈</span>
-          <h2>Meus investimentos</h2>
-        </div>
-      </div>
-      <div id="investmentsList">
-        <div class="loading">🚀 Carregando...</div>
-      </div>
-    </section>
-
-    <!-- PIX -->
-    <section id="screen-pix" class="screen">
-      <div class="screen-title">
-        <button class="back-button" onclick="navigate('home')">←</button>
-        <div>
-          <span>💸</span>
-          <h2>Colocar dinheiro</h2>
-        </div>
-      </div>
-
-      <div class="pix-intro">
-        <div class="big-icon">💰</div>
-        <h2>Abasteça seu banco!</h2>
-        <p>Escolha quanto você quer colocar no seu KidsBank.</p>
-      </div>
-
-      <div class="amount-grid">
-        <button data-value="5" onclick="selectAmount(5)">R$ 5</button>
-        <button data-value="10" onclick="selectAmount(10)">R$ 10</button>
-        <button data-value="20" onclick="selectAmount(20)">R$ 20</button>
-        <button data-value="50" onclick="selectAmount(50)">R$ 50</button>
-      </div>
-
-      <div class="custom-amount">
-        <label>Outro valor</label>
-        <input 
-          id="customAmount" 
-          type="number" 
-          min="0.01" 
-          step="0.01" 
-          placeholder="R$ 0,00"
-          oninput="selectCustomAmount(this.value)"
-        >
-      </div>
-
-      <button id="pixButton" class="primary-button" onclick="processPix()">💸 CONFIRMAR PIX</button>
-    </section>
-
-    <!-- CONQUISTAS -->
-    <section id="screen-conquistas" class="screen">
-      <div class="screen-title">
-        <button class="back-button" onclick="navigate('home')">←</button>
-        <div>
-          <span>🏆</span>
-          <h2>Minhas conquistas</h2>
-        </div>
-      </div>
-      <div id="achievementsList">
-        <div class="loading">⭐ Carregando...</div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- MENU -->
-  <nav class="bottom-nav">
-    <button class="nav-item active" data-screen="home" onclick="navigate('home')">
-      <span>🏠</span>
-      <small>Início</small>
-    </button>
-    <button class="nav-item" data-screen="investimentos" onclick="navigate('investimentos')">
-      <span>📈</span>
-      <small>Investir</small>
-    </button>
-    <button class="nav-item" data-screen="pix" onclick="navigate('pix')">
-      <span>💸</span>
-      <small>PIX</small>
-    </button>
-    <button class="nav-item" data-screen="conquistas" onclick="navigate('conquistas')">
-      <span>🏆</span>
-      <small>Prêmios</small>
-    </button>
-  </nav>
-
-</div>
-
-<!-- ANIMAÇÕES (FORA DO #APP) -->
-<div id="celebration" class="celebration"></div>
-<div id="toast" class="toast"></div>
-
-<script>
-  /* ============================================
-     SISTEMA DE ÁUDIO
-     ============================================ */
-     class SoundManager {
-       constructor() {
-         this.sounds = {};
-         this.isMuted = false;
-         this.ambiente = null;
-         this.initialized = false;
-         
-         this.loadSounds();
-         
-         document.addEventListener('click', () => this.initAudio(), { once: true });
-         document.addEventListener('touchstart', () => this.initAudio(), { once: true });
-       }
-
-       loadSounds() {
-         const soundFiles = {
-           money: 'money.mp3',
-           fogos: 'fogos.mp3',
-           ambiente: 'mario_ambiente.mp3'
-         };
-
-         Object.keys(soundFiles).forEach(key => {
-           const audio = new Audio(soundFiles[key]);
-           audio.preload = 'auto';
-           audio.volume = key === 'ambiente' ? 0.3 : 0.7;
-           this.sounds[key] = audio;
-         });
-
-         if (this.sounds.ambiente) {
-           this.sounds.ambiente.loop = true;
-         }
-       }
-
-       initAudio() {
-         if (this.initialized) return;
-         this.initialized = true;
-         
-         if (!this.isMuted) {
-           this.playAmbiente();
-         }
-       }
-
-       playAmbiente() {
-         if (this.isMuted || !this.sounds.ambiente) return;
-         try {
-           this.sounds.ambiente.currentTime = 0;
-           this.sounds.ambiente.play().catch(e => {});
-         } catch (e) {}
-       }
-
-       playMoney() {
-         if (this.isMuted || !this.sounds.money) return;
-         try {
-           const clone = this.sounds.money.cloneNode();
-           clone.volume = 0.7;
-           clone.play().catch(e => {});
-         } catch (e) {}
-       }
-
-       playFogos() {
-         if (this.isMuted || !this.sounds.fogos) return;
-         try {
-           const clone = this.sounds.fogos.cloneNode();
-           clone.volume = 0.8;
-           clone.play().catch(e => {});
-         } catch (e) {}
-       }
-
-       toggleMute() {
-         this.isMuted = !this.isMuted;
-         
-         if (this.isMuted) {
-           if (this.sounds.ambiente) this.sounds.ambiente.pause();
-         } else {
-           this.playAmbiente();
-         }
-         
-         return this.isMuted;
-       }
-     }
-
-     const soundManager = new SoundManager();
-
-     function toggleSound() {
-       const isMuted = soundManager.toggleMute();
-       const btn = document.getElementById('soundToggle');
-       if (!btn) return;
-       btn.textContent = isMuted ? '🔇' : '🔊';
-       btn.classList.toggle('muted', isMuted);
-       showToast(isMuted ? '🔇 Som desligado' : '🔊 Som ligado');
-     }
-
-     function playMoneySound() { soundManager.playMoney(); }
-     function playFogosSound() { soundManager.playFogos(); }
-
-     /* ============================================
-        CONFIGURAÇÃO
-        ============================================ */
-     const SPREADSHEET_ID = '1WrIOR-cLTH9wgmZJV3X2Sn25UXR-nIedCuWWAqiznPE';
-     const WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbx1EP26TItcTIRGwV466C7k1UO41QxM2eCojM1ueAVuTndZBua6A5SunVK6XlvY9f7mTw/exec';
-
-     /* ============================================
-        API - Google Sheets (LEITURA PÚBLICA)
-        ============================================ */
-     async function getSheetData(sheetName) {
-       const url = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(sheetName)}`;
-
-       try {
-         console.log(`📊 Carregando aba: ${sheetName}...`);
-         
-         const response = await fetch(url);
-         if (!response.ok) {
-           throw new Error(`Erro ${response.status}: ${response.statusText}`);
-         }
-
-         const text = await response.text();
-         
-         if (text.includes('<!DOCTYPE html>') || text.includes('404') || text.includes('Access denied')) {
-           console.error(`❌ Aba "${sheetName}" não encontrada ou sem permissão`);
-           return [];
-         }
-         
-         const jsonText = text.substring(text.indexOf('(') + 1, text.lastIndexOf(')'));
-         const data = JSON.parse(jsonText);
-
-         if (!data.table || !data.table.rows || data.table.rows.length === 0) {
-           console.warn(`⚠️ Nenhum dado encontrado na aba ${sheetName}`);
-           return [];
-         }
-
-         const headers = data.table.cols.map(col => col.label);
-         console.log(`📋 Cabeçalhos de ${sheetName}:`, headers);
-
-         const rows = data.table.rows.map(row => {
-           const obj = {};
-           headers.forEach((header, index) => {
-             const cell = row.c[index];
-             obj[header] = cell ? cell.v : '';
-           });
-           return obj;
-         });
-         
-         console.log(`✅ ${sheetName} carregada:`, rows.length, 'linhas');
-         console.log(`📄 Dados de ${sheetName}:`, rows);
-         return rows;
-         
-       } catch (error) {
-         console.error(`❌ Erro ao carregar ${sheetName}:`, error);
-         return [];
-       }
-     }
-
-     /* ============================================
-        API - Apps Script (ESCRITA)
-        ============================================ */
-     async function enviarPixParaPlanilha(valor) {
-       try {
-         console.log('💸 Enviando PIX para o Web App...');
-         
-         const response = await fetch(WEBAPP_URL, {
-           method: 'POST',
-           mode: 'no-cors',
-           headers: {
-             'Content-Type': 'application/json',
-           },
-           body: JSON.stringify({
-             action: 'pix',
-             valor: valor
-           })
-         });
-
-         console.log('✅ PIX enviado com sucesso!');
-         return { sucesso: true };
-       } catch (error) {
-         console.error('❌ Erro ao enviar PIX:', error);
-         throw error;
-       }
-     }
-
-     /* ============================================
-        APP STATE
-        ============================================ */
-     let dashboard = null;
-     let selectedAmount = null;
-     let balanceVisible = true;
-     let isLoading = false;
-     let toastTimeout;
-
-     /* ============================================
-        TOAST
-        ============================================ */
-     function showToast(mensagem) {
-       const toast = document.getElementById('toast');
-       if (!toast) {
-         console.warn('⚠️ Toast não encontrado:', mensagem);
-         return;
-       }
-       toast.textContent = mensagem;
-       toast.classList.add('show');
-       clearTimeout(toastTimeout);
-       toastTimeout = setTimeout(() => toast.classList.remove('show'), 3000);
-     }
-
-     /* ============================================
-        INICIALIZAÇÃO
-        ============================================ */
-     document.addEventListener('DOMContentLoaded', function() {
-       carregarDashboard();
-     });
-
-     /* ============================================
-        CARREGAR DADOS
-        ============================================ */
-     async function carregarDashboard() {
-       if (isLoading) return;
-       isLoading = true;
-
-       showToast('🔄 Carregando dados...');
-
-       try {
-         await carregarDadosReais();
-       } catch (error) {
-         console.error('❌ Erro ao carregar:', error);
-         showToast('⚠️ Erro ao carregar dados');
-         dashboard = getMockData();
-         renderizarDashboard();
-       } finally {
-         isLoading = false;
-       }
-     }
-
-     /* ============================================
-        CARREGAR DADOS REAIS - CORRIGIDO
-        ============================================ */
-     async function carregarDadosReais() {
-       try {
-         console.log('📊 INÍCIO - Carregando dados da planilha...');
-         
-         const [config, investimentos, conquistas, movimentacoes] = await Promise.all([
-           getSheetData('CONFIG'),
-           getSheetData('INVESTIMENTOS'),
-           getSheetData('CONQUISTAS'),
-           getSheetData('MOVIMENTACOES')
-         ]);
-
-         console.log('✅ CONFIG RAW:', config);
-         console.log('✅ INVESTIMENTOS RAW:', investimentos);
-         console.log('✅ CONQUISTAS RAW:', conquistas);
-
-         const usuario = {
-           nome: 'Amigo',
-           saldo: 0,
-           xp: 0,
-           nivel: 1,
-           meta: 100
-         };
-
-         // 🔥 PROCESSA A CONFIG - CORRIGIDO
-         if (config && config.length > 0) {
-           console.log('📋 Processando CONFIG...');
-           
-           // Para cada linha da CONFIG
-           config.forEach(row => {
-             // Pega as chaves da linha
-             const chaves = Object.keys(row);
-             console.log('🔑 Chaves da linha:', chaves);
-             
-             // 🔥 Tenta encontrar o campo e o valor de várias formas
-             let campo = '';
-             let valor = '';
-             
-             // Tenta diferentes combinações de chaves
-             if (row['Campo Nome'] !== undefined) {
-               campo = String(row['Campo Nome'] || '').trim();
-               valor = row['Valor Henry'] !== undefined ? row['Valor Henry'] : row['Valor'];
-             } else if (row['Campo'] !== undefined) {
-               campo = String(row['Campo'] || '').trim();
-               valor = row['Valor'];
-             } else if (chaves.length >= 2) {
-               // Usa a primeira chave como campo e a segunda como valor
-               campo = String(row[chaves[0]] || '').trim();
-               valor = row[chaves[1]];
-             }
-             
-             console.log(`📌 Campo: "${campo}" = "${valor}"`);
-             
-             // 🔥 MAPEIA OS CAMPOS
-             if (campo === 'Nome') {
-               usuario.nome = String(valor) || 'Amigo';
-               console.log(`✅ Nome encontrado: ${usuario.nome}`);
-             } else if (campo === 'Saldo') {
-               usuario.saldo = Number(valor) || 0;
-             } else if (campo === 'XP') {
-               usuario.xp = Number(valor) || 0;
-             } else if (campo === 'Nível' || campo === 'Nivel') {
-               usuario.nivel = Number(valor) || 1;
-             } else if (campo === 'Meta') {
-               usuario.meta = Number(valor) || 100;
-             }
-           });
-         } else {
-           console.warn('⚠️ CONFIG está vazia! Usando valores padrão.');
-         }
-
-         console.log('👤 Usuário processado FINAL:', usuario);
-
-         usuario.nivel = calcularNivel(usuario.xp);
-
-         dashboard = {
-           usuario: usuario,
-           investimentos: investimentos || [],
-           conquistas: conquistas || [],
-           metas: [],
-           movimentacoes: movimentacoes || []
-         };
-
-         renderizarDashboard();
-         showToast('✅ Dados carregados da planilha!');
-
-       } catch (error) {
-         console.error('❌ Erro ao carregar dados reais:', error);
-         throw error;
-       }
-     }
-
-     /* ============================================
-        DADOS MOCK (fallback)
-        ============================================ */
-     function getMockData() {
-       return {
-         usuario: {
-           nome: 'Henry (offline)',
-           saldo: 15.00,
-           xp: 0,
-           nivel: 1,
-           meta: 100
-         },
-         investimentos: [
-           { 'Ativo': 'GARE11', 'Tipo': 'FII', 'Quantidade': 1, 'Preço médio': 15, 'Valor investido': 15, 'Valor atual': 15, 'Rendimento': 0 }
-         ],
-         conquistas: [
-           { 'Nome': 'Primeiro dinheiro', 'Descrição': 'Você colocou dinheiro no KidsBank!', 'Status': 'DESBLOQUEADA' },
-           { 'Nome': 'Primeiro investimento', 'Descrição': 'Você fez seu primeiro investimento!', 'Status': 'DESBLOQUEADA' },
-           { 'Nome': 'Primeiro dividendo', 'Descrição': 'Seu investimento gerou dinheiro!', 'Status': 'BLOQUEADA' }
-         ],
-         metas: [],
-         movimentacoes: []
-       };
-     }
-
-     /* ============================================
-        RENDER DASHBOARD
-        ============================================ */
-     function renderizarDashboard() {
-       if (!dashboard) return;
-
-       const usuario = dashboard.usuario;
-       console.log('🎨 Renderizando dashboard:', usuario);
-
-       const userName = document.getElementById('userName');
-       if (userName) userName.textContent = usuario.nome || 'Amigo';
-       
-       atualizarSaldo(usuario.saldo);
-       atualizarXP(usuario.xp, usuario.nivel);
-       
-       const investmentCount = document.getElementById('investmentCount');
-       if (investmentCount) investmentCount.textContent = dashboard.investimentos ? dashboard.investimentos.length : 0;
-       
-       atualizarMeta(usuario.saldo, usuario.meta);
-       renderizarInvestimentos();
-       renderizarConquistas();
-     }
-
-     /* ============================================
-        SALDO
-        ============================================ */
-     function atualizarSaldo(valor) {
-       const elemento = document.getElementById('balance');
-       if (!elemento) return;
-       
-       if (!balanceVisible) {
-         elemento.textContent = '••••••';
-         return;
-       }
-       elemento.textContent = formatMoney(valor);
-     }
-
-     function formatMoney(valor) {
-       return Number(valor || 0).toLocaleString('pt-BR', {
-         style: 'currency',
-         currency: 'BRL'
-       });
-     }
-
-     function toggleBalance() {
-       balanceVisible = !balanceVisible;
-       if (dashboard) {
-         atualizarSaldo(dashboard.usuario.saldo);
-       }
-     }
-
-     /* ============================================
-        XP
-        ============================================ */
-     function calcularNivel(xp) {
-       if (xp >= 500) return 5;
-       if (xp >= 300) return 4;
-       if (xp >= 200) return 3;
-       if (xp >= 100) return 2;
-       return 1;
-     }
-
-     function atualizarXP(xp, nivel) {
-       const levelEl = document.getElementById('level');
-       const xpValueEl = document.getElementById('xpValue');
-       const xpProgressEl = document.getElementById('xpProgress');
-       const nextLevelEl = document.getElementById('nextLevel');
-       
-       if (levelEl) levelEl.textContent = 'Nível ' + nivel;
-       if (xpValueEl) xpValueEl.textContent = xp + ' XP';
-
-       let xpAtual = 0, xpInicial = 0, xpProximo = 100;
-
-       if (nivel === 1) { xpAtual = xp; xpInicial = 0; xpProximo = 100; }
-       else if (nivel === 2) { xpAtual = xp - 100; xpInicial = 100; xpProximo = 200; }
-       else if (nivel === 3) { xpAtual = xp - 200; xpInicial = 200; xpProximo = 300; }
-       else if (nivel === 4) { xpAtual = xp - 300; xpInicial = 300; xpProximo = 500; }
-       else { xpAtual = 500; xpInicial = 500; xpProximo = 500; }
-
-       const total = xpProximo - xpInicial;
-       const progresso = Math.min(100, Math.max(0, (xpAtual / total) * 100));
-       
-       if (xpProgressEl) xpProgressEl.style.width = progresso + '%';
-       if (nextLevelEl) nextLevelEl.textContent = nivel >= 5 ? '🏆 Nível máximo!' : `${xpProximo - xp} XP para o próximo`;
-     }
-
-     /* ============================================
-        META
-        ============================================ */
-     function atualizarMeta(saldo, meta) {
-       meta = Number(meta || 100);
-       saldo = Number(saldo || 0);
-       const percentual = Math.min(100, (saldo / meta) * 100);
-       
-       const goalPercent = document.getElementById('goalPercent');
-       const goalProgress = document.getElementById('goalProgress');
-       const goalText = document.getElementById('goalText');
-       
-       if (goalPercent) goalPercent.textContent = Math.round(percentual) + '%';
-       if (goalProgress) goalProgress.style.width = percentual + '%';
-       if (goalText) goalText.textContent = `${formatMoney(saldo)} de ${formatMoney(meta)}`;
-     }
-
-     /* ============================================
-        NAVEGAÇÃO
-        ============================================ */
-     function navigate(screen) {
-       document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
-       const target = document.getElementById('screen-' + screen);
-       if (target) target.classList.add('active');
-
-       document.querySelectorAll('.nav-item').forEach(item => {
-         item.classList.remove('active');
-         if (item.dataset.screen === screen) item.classList.add('active');
-       });
-
-       const content = document.querySelector('.content');
-       if (content) content.scrollTop = 0;
-     }
-
-     /* ============================================
-        PIX
-        ============================================ */
-     function selectAmount(valor) {
-       document.querySelectorAll('.amount-grid button').forEach(b => b.classList.remove('selected'));
-       document.querySelectorAll('.amount-grid button').forEach(b => {
-         if (Number(b.dataset.value) === valor) b.classList.add('selected');
-       });
-       const customAmount = document.getElementById('customAmount');
-       if (customAmount) {
-         customAmount.value = '';
-         customAmount.classList.remove('active');
-       }
-       selectedAmount = valor;
-     }
-
-     function selectCustomAmount(valor) {
-       document.querySelectorAll('.amount-grid button').forEach(b => b.classList.remove('selected'));
-       const numValor = parseFloat(valor);
-       const customAmount = document.getElementById('customAmount');
-       if (!customAmount) return;
-       
-       if (!isNaN(numValor) && numValor > 0) {
-         selectedAmount = numValor;
-         customAmount.classList.add('active');
-       } else {
-         selectedAmount = null;
-         customAmount.classList.remove('active');
-       }
-     }
-
-     async function processPix() {
-       let valor = selectedAmount;
-       
-       if (!valor) {
-         const customVal = document.getElementById('customAmount');
-         if (customVal && customVal.value) {
-           valor = parseFloat(customVal.value);
-         }
-       }
-       
-       valor = Number(valor);
-
-       if (!valor || valor <= 0) {
-         showToast('💰 Escolha um valor primeiro!');
-         return;
-       }
-
-       const button = document.getElementById('pixButton');
-       if (button) {
-         button.disabled = true;
-         button.textContent = '⏳ PROCESSANDO...';
-       }
-
-       try {
-         await enviarPixParaPlanilha(valor);
-         
-         await carregarDadosReais();
-
-         selectedAmount = null;
-         const customAmount = document.getElementById('customAmount');
-         if (customAmount) {
-           customAmount.value = '';
-           customAmount.classList.remove('active');
-         }
-         document.querySelectorAll('.amount-grid button').forEach(b => b.classList.remove('selected'));
-
-         playMoneySound();
-         celebration();
-         showToast(`🎉 PIX recebido! +${formatMoney(valor)}`);
-
-       } catch (error) {
-         console.error('Erro no PIX:', error);
-         showToast('❌ Erro ao processar PIX. Tente novamente.');
-       }
-
-       if (button) {
-         button.disabled = false;
-         button.textContent = '💸 CONFIRMAR PIX';
-       }
-     }
-
-     /* ============================================
-        INVESTIMENTOS
-        ============================================ */
-     function renderizarInvestimentos() {
-       const container = document.getElementById('investmentsList');
-       if (!container) return;
-       
-       const investimentos = dashboard ? dashboard.investimentos : [];
-
-       if (!investimentos || investimentos.length === 0) {
-         container.innerHTML = `<div class="loading">📭<br><br>Você ainda não tem investimentos.</div>`;
-         return;
-       }
-
-       container.innerHTML = '';
-       investimentos.forEach(investimento => {
-         const valorAtual = Number(investimento['Valor atual'] || 0);
-         const rendimento = Number(investimento['Rendimento'] || 0);
-         const item = document.createElement('div');
-         item.className = 'investment-item';
-         item.innerHTML = `
-           <div class="investment-header">
-             <div>
-               <div class="investment-name">📈 ${investimento['Ativo'] || 'Investimento'}</div>
-               <div class="investment-type">${investimento['Tipo'] || ''}</div>
-             </div>
-             <div class="investment-value">${formatMoney(valorAtual)}</div>
-           </div>
-           <div class="investment-data">
-             <div><span>Quantidade</span><strong>${investimento['Quantidade'] || 0}</strong></div>
-             <div><span>Preço médio</span><strong>${formatMoney(investimento['Preço médio'] || 0)}</strong></div>
-             <div><span>Investido</span><strong>${formatMoney(investimento['Valor investido'] || 0)}</strong></div>
-             <div><span>Resultado</span><strong>${formatMoney(rendimento)}</strong></div>
-           </div>
-         `;
-         container.appendChild(item);
-       });
-     }
-
-     /* ============================================
-        CONQUISTAS
-        ============================================ */
-     function renderizarConquistas() {
-       const container = document.getElementById('achievementsList');
-       if (!container) return;
-       
-       const conquistas = dashboard ? dashboard.conquistas : [];
-
-       if (!conquistas || conquistas.length === 0) {
-         container.innerHTML = `<div class="loading">🏆<br><br>Nenhuma conquista ainda.</div>`;
-         return;
-       }
-
-       container.innerHTML = '';
-       conquistas.forEach(conquista => {
-         const unlocked = String(conquista.Status || '').toUpperCase() === 'DESBLOQUEADA';
-         const item = document.createElement('div');
-         item.className = 'achievement' + (unlocked ? '' : ' locked');
-         item.innerHTML = `
-           <div class="achievement-icon">${unlocked ? '🏆' : '🔒'}</div>
-           <div>
-             <strong>${conquista.Nome || 'Conquista'}</strong>
-             <p>${conquista.Descrição || ''}</p>
-           </div>
-         `;
-         container.appendChild(item);
-       });
-     }
-
-     /* ============================================
-        CELEBRAÇÃO
-        ============================================ */
-     function celebration() {
-       const container = document.getElementById('celebration');
-       if (!container) return;
-       
-       const emojis = ['🪙', '💰', '⭐', '🎉', '🚀'];
-
-       playFogosSound();
-
-       for (let i = 0; i < 35; i++) {
-         const coin = document.createElement('div');
-         coin.className = 'coin';
-         coin.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-         coin.style.left = Math.random() * 100 + '%';
-         coin.style.animationDelay = Math.random() * .5 + 's';
-         container.appendChild(coin);
-         setTimeout(() => coin.remove(), 2200);
-       }
-     }
-</script>
+
+      </section>
+
+
+    </main>
+
+
+    <!-- =========================================
+         MENU
+    ========================================== -->
+
+    <nav class="bottom-nav">
+
+
+      <button class="nav-item active" data-screen="home" onclick="navigate('home')">
+
+        <span>
+          🏠
+        </span>
+
+        <small>
+          Início
+        </small>
+
+      </button>
+
+
+      <button class="nav-item" data-screen="investimentos" onclick="navigate('investimentos')">
+
+        <span>
+          📈
+        </span>
+
+        <small>
+          Investir
+        </small>
+
+      </button>
+
+
+      <button class="nav-item" data-screen="pix" onclick="navigate('pix')">
+
+        <span>
+          💸
+        </span>
+
+        <small>
+          PIX
+        </small>
+
+      </button>
+
+
+      <button class="nav-item" data-screen="conquistas" onclick="navigate('conquistas')">
+
+        <span>
+          🏆
+        </span>
+
+        <small>
+          Prêmios
+        </small>
+
+      </button>
+
+
+    </nav>
+
+
+  </div>
+
+
+  <!-- =========================================
+       ANIMAÇÕES
+  ========================================== -->
+
+  <div id="celebration" class="celebration"></div>
+
+
+  <div id="toast" class="toast"></div>
+
+
+  <script>
+
+
+    /* ============================================
+       SISTEMA DE ÁUDIO
+    ============================================ */
+
+    class SoundManager {
+
+      constructor() {
+
+        this.sounds = {};
+
+        this.isMuted = false;
+
+        this.initialized = false;
+
+        this.loadSounds();
+
+        document.addEventListener(
+          'click',
+          () => this.initAudio(),
+          { once: true }
+        );
+
+        document.addEventListener(
+          'touchstart',
+          () => this.initAudio(),
+          { once: true }
+        );
+
+      }
+
+
+      loadSounds() {
+
+        const soundFiles = {
+
+          money:
+            'money.mp3',
+
+          fogos:
+            'fogos.mp3',
+
+          ambiente:
+            'mario_ambiente.mp3'
+
+        };
+
+
+        Object.keys(soundFiles).forEach(key => {
+
+          const audio =
+            new Audio(
+              soundFiles[key]
+            );
+
+          audio.preload = 'auto';
+
+          audio.volume =
+            key === 'ambiente'
+              ? .3
+              : .7;
+
+          this.sounds[key] =
+            audio;
+
+        });
+
+
+        if (this.sounds.ambiente) {
+
+          this.sounds.ambiente.loop =
+            true;
+
+        }
+
+      }
+
+
+      initAudio() {
+
+        if (this.initialized)
+          return;
+
+        this.initialized =
+          true;
+
+        if (!this.isMuted) {
+
+          this.playAmbiente();
+
+        }
+
+      }
+
+
+      playAmbiente() {
+
+        if (
+          this.isMuted ||
+          !this.sounds.ambiente
+        )
+          return;
+
+        try {
+
+          this.sounds.ambiente
+            .play()
+            .catch(() => { });
+
+        } catch (e) { }
+
+      }
+
+
+      playMoney() {
+
+        if (
+          this.isMuted ||
+          !this.sounds.money
+        )
+          return;
+
+        try {
+
+          const clone =
+            this.sounds.money
+              .cloneNode();
+
+          clone.volume = .7;
+
+          clone.play()
+            .catch(() => { });
+
+        } catch (e) { }
+
+      }
+
+
+      playFogos() {
+
+        if (
+          this.isMuted ||
+          !this.sounds.fogos
+        )
+          return;
+
+        try {
+
+          const clone =
+            this.sounds.fogos
+              .cloneNode();
+
+          clone.volume = .8;
+
+          clone.play()
+            .catch(() => { });
+
+        } catch (e) { }
+
+      }
+
+
+      toggleMute() {
+
+        this.isMuted =
+          !this.isMuted;
+
+
+        if (this.isMuted) {
+
+          if (
+            this.sounds.ambiente
+          ) {
+
+            this.sounds.ambiente
+              .pause();
+
+          }
+
+        } else {
+
+          this.playAmbiente();
+
+        }
+
+
+        return this.isMuted;
+
+      }
+
+    }
+
+
+    const soundManager =
+      new SoundManager();
+
+
+    function toggleSound() {
+
+      const isMuted =
+        soundManager.toggleMute();
+
+
+      const btn =
+        document.getElementById(
+          'soundToggle'
+        );
+
+
+      if (!btn)
+        return;
+
+
+      btn.textContent =
+        isMuted
+          ? '🔇'
+          : '🔊';
+
+
+      btn.classList.toggle(
+        'muted',
+        isMuted
+      );
+
+
+      showToast(
+        isMuted
+          ? '🔇 Som desligado'
+          : '🔊 Som ligado'
+      );
+
+    }
+
+
+    function playMoneySound() {
+
+      soundManager.playMoney();
+
+    }
+
+
+    function playFogosSound() {
+
+      soundManager.playFogos();
+
+    }
+
+
+    /* ============================================
+       CONFIGURAÇÃO
+    ============================================ */
+
+    const SPREADSHEET_ID =
+      '1WrIOR-cLTH9wgmZJV3X2Sn25UXR-nIedCuWWAqiznPE';
+
+
+    const WEBAPP_URL =
+      'https://script.google.com/macros/s/AKfycbx1EP26TItcTIRGwV466C7k1UO41QxM2eCojM1ueAVuTndZBua6A5SunVK6XlvY9f7mTw/exec';
+
+
+    /* ============================================
+       NORMALIZAR TEXTO
+    ============================================ */
+
+    function normalizarTexto(valor) {
+
+      return String(valor || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .trim()
+        .toLowerCase();
+
+    }
+
+
+    /* ============================================
+       API GOOGLE SHEETS (LEITURA - SEM CORS)
+    ============================================ */
+
+    async function getSheetData(sheetName) {
+
+      const url =
+        `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(sheetName)}`;
+
+
+      try {
+
+        console.log(
+          `📊 Carregando aba: ${sheetName}...`
+        );
+
+
+        const response =
+          await fetch(url);
+
+
+        if (!response.ok) {
+
+          throw new Error(
+            `Erro ${response.status}: ${response.statusText}`
+          );
+
+        }
+
+
+        const text =
+          await response.text();
+
+
+        if (
+          text.includes('<!DOCTYPE html>') ||
+          text.includes('404') ||
+          text.includes('Access denied')
+        ) {
+
+          console.error(
+            `❌ Aba "${sheetName}" não encontrada ou sem permissão`
+          );
+
+          return [];
+
+        }
+
+
+        const inicio =
+          text.indexOf('(');
+
+        const fim =
+          text.lastIndexOf(')');
+
+
+        if (
+          inicio === -1 ||
+          fim === -1
+        ) {
+
+          throw new Error(
+            'Resposta do Google Sheets inválida.'
+          );
+
+        }
+
+
+        const jsonText =
+          text.substring(
+            inicio + 1,
+            fim
+          );
+
+
+        const data =
+          JSON.parse(jsonText);
+
+
+        if (
+          !data.table ||
+          !data.table.rows ||
+          data.table.rows.length === 0
+        ) {
+
+          console.warn(
+            `⚠️ Nenhum dado encontrado na aba ${sheetName}`
+          );
+
+          return [];
+
+        }
+
+
+        const headers =
+          data.table.cols.map(
+            col => col.label
+          );
+
+
+        console.log(
+          `📋 Cabeçalhos de ${sheetName}:`,
+          headers
+        );
+
+
+        const rows =
+          data.table.rows.map(row => {
+
+            const obj = {};
+
+
+            headers.forEach(
+              (header, index) => {
+
+                const cell =
+                  row.c[index];
+
+                obj[header] =
+                  cell
+                    ? cell.v
+                    : '';
+
+              }
+            );
+
+
+            return obj;
+
+          });
+
+
+        console.log(
+          `✅ ${sheetName} carregada:`,
+          rows.length,
+          'linhas'
+        );
+
+
+        console.log(
+          `📄 Dados de ${sheetName}:`,
+          rows
+        );
+
+
+        return rows;
+
+
+      } catch (error) {
+
+        console.error(
+          `❌ Erro ao carregar ${sheetName}:`,
+          error
+        );
+
+        return [];
+
+      }
+
+    }
+
+
+    /* ============================================
+       API APPS SCRIPT (ESCRITA - COM NO-CORS)
+    ============================================ */
+
+    async function enviarPixParaPlanilha(valor) {
+
+      try {
+
+        console.log(
+          '💸 Enviando PIX para o Web App...'
+        );
+
+
+        await fetch(
+          WEBAPP_URL,
+          {
+            method: 'POST',
+
+            mode: 'no-cors',
+
+            headers: {
+              'Content-Type':
+                'application/json'
+            },
+
+            body: JSON.stringify({
+
+              action: 'pix',
+
+              valor: valor
+
+            })
+
+          }
+        );
+
+
+        console.log(
+          '✅ PIX enviado com sucesso!'
+        );
+
+
+        return {
+          sucesso: true
+        };
+
+
+      } catch (error) {
+
+        console.error(
+          '❌ Erro ao enviar PIX:',
+          error
+        );
+
+        throw error;
+
+      }
+
+    }
+
+
+    /* ============================================
+       ESTADO
+    ============================================ */
+
+    let dashboard = null;
+
+    let selectedAmount = null;
+
+    let balanceVisible = true;
+
+    let isLoading = false;
+
+    let toastTimeout;
+
+
+    /* ============================================
+       TOAST
+    ============================================ */
+
+    function showToast(mensagem) {
+
+      const toast =
+        document.getElementById(
+          'toast'
+        );
+
+
+      if (!toast)
+        return;
+
+
+      toast.textContent =
+        mensagem;
+
+
+      toast.classList.add(
+        'show'
+      );
+
+
+      clearTimeout(
+        toastTimeout
+      );
+
+
+      toastTimeout =
+        setTimeout(
+          () => {
+
+            toast.classList.remove(
+              'show'
+            );
+
+          },
+          3000
+        );
+
+    }
+
+
+    /* ============================================
+       INICIALIZAÇÃO
+    ============================================ */
+
+    document.addEventListener(
+      'DOMContentLoaded',
+      function () {
+
+        carregarDashboard();
+
+      }
+    );
+
+
+    /* ============================================
+       CARREGAR DASHBOARD
+    ============================================ */
+
+    async function carregarDashboard() {
+
+      if (isLoading)
+        return;
+
+
+      isLoading = true;
+
+
+      showToast(
+        '🔄 Carregando dados...'
+      );
+
+
+      try {
+
+        await carregarDadosReais();
+
+
+      } catch (error) {
+
+        console.error(
+          '❌ Erro ao carregar:',
+          error
+        );
+
+
+        showToast(
+          '⚠️ Erro ao carregar dados'
+        );
+
+
+        dashboard =
+          getMockData();
+
+
+        renderizarDashboard(dashboard);
+
+
+      } finally {
+
+        isLoading = false;
+
+      }
+
+    }
+
+
+    /* ============================================
+       CARREGAR DADOS REAIS - CORRIGIDO
+       ============================================ */
+/* ============================================
+   CARREGAR DADOS REAIS - VIA WEB APP
+   ============================================ */
+/* ============================================
+   CARREGAR DADOS REAIS - VIA WEB APP
+   ============================================ */
+/* ============================================
+   CARREGAR DADOS REAIS - VIA WEB APP (GET)
+   ============================================ */
+
+async function carregarDadosReais() {
+  try {
+    console.log('📊 INÍCIO - Carregando dados via Web App...');
+
+    // 🔥 USA A URL COM O PARÂMETRO CORRETO
+    const url = WEBAPP_URL + '?action=getDashboard';
+    console.log('🔗 URL:', url);
+    
+    const response = await fetch(url);
+    
+    // Verifica se a resposta é OK
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+    }
+    
+    const text = await response.text();
+    console.log('📄 Resposta bruta:', text);
+    
+    // 🔥 Tenta parsear como JSON
+    let data;
+    try {
+      data = JSON.parse(text);
+    } catch (e) {
+      console.error('❌ Não é JSON:', text);
+      throw new Error('Resposta não é JSON válido');
+    }
+    
+    console.log('📦 DASHBOARD RECEBIDO:', data);
+
+    if (data.error) {
+      throw new Error(data.error);
+    }
+
+    if (!data.usuario) {
+      throw new Error('Dados do usuário não encontrados');
+    }
+
+    // 🔥 USA OS DADOS RECEBIDOS
+    dashboard = data;
+    renderizarDashboard(dashboard);
+    showToast(`👋 Olá, ${data.usuario.nome || 'Amigo'}!`);
+
+  } catch (error) {
+    console.error('❌ Erro ao carregar dados via Web App:', error);
+    showToast('⚠️ Erro ao carregar dados. Usando modo offline.');
+    
+    // Fallback para dados mock
+    dashboard = getMockData();
+    renderizarDashboard(dashboard);
+  }
+
+  try {
+    console.log('📊 INÍCIO - Carregando dados via Web App...');
+
+    // 🔥 USA O WEB APP VIA GET (SEM CORS)
+    const response = await fetch(WEBAPP_URL + '?action=getDashboard');
+    
+    const text = await response.text();
+    console.log('📄 Resposta bruta:', text);
+    
+    // Tenta parsear como JSON
+    let data;
+    try {
+      data = JSON.parse(text);
+    } catch (e) {
+      console.error('❌ Resposta não é JSON:', text);
+      throw new Error('Resposta do servidor não é JSON válido');
+    }
+    
+    console.log('📦 DASHBOARD RECEBIDO:', data);
+
+    if (data.error) {
+      throw new Error(data.error);
+    }
+
+    if (!data.usuario) {
+      throw new Error('Dados do usuário não encontrados');
+    }
+
+    // 🔥 USA OS DADOS RECEBIDOS
+    dashboard = data;
+    renderizarDashboard(dashboard);
+    showToast(`👋 Olá, ${data.usuario.nome || 'Amigo'}!`);
+
+  } catch (error) {
+    console.error('❌ Erro ao carregar dados via Web App:', error);
+    showToast('⚠️ Erro ao carregar dados. Usando modo offline.');
+    
+    // Fallback para dados mock
+    dashboard = getMockData();
+    renderizarDashboard(dashboard);
+  }
+}
+
+    /* ============================================
+       MOCK
+    ============================================ */
+
+    function getMockData() {
+
+      return {
+
+        usuario: {
+
+          nome:
+            'Henry (offline)',
+
+          saldo:
+            15,
+
+          xp:
+            0,
+
+          nivel:
+            1,
+
+          meta:
+            100
+
+        },
+
+
+        investimentos: [
+
+          {
+
+            'Ativo':
+              'GARE11',
+
+            'Tipo':
+              'FII',
+
+            'Quantidade':
+              1,
+
+            'Preço médio':
+              15,
+
+            'Valor investido':
+              15,
+
+            'Valor atual':
+              15,
+
+            'Rendimento':
+              0
+
+          }
+
+        ],
+
+
+        conquistas: [
+
+          {
+
+            'Nome':
+              'Primeiro dinheiro',
+
+            'Descrição':
+              'Você colocou dinheiro no KidsBank!',
+
+            'Status':
+              'DESBLOQUEADA'
+
+          },
+
+          {
+
+            'Nome':
+              'Primeiro investimento',
+
+            'Descrição':
+              'Você fez seu primeiro investimento!',
+
+            'Status':
+              'DESBLOQUEADA'
+
+          },
+
+          {
+
+            'Nome':
+              'Primeiro dividendo',
+
+            'Descrição':
+              'Seu investimento gerou dinheiro!',
+
+            'Status':
+              'BLOQUEADA'
+
+          }
+
+        ],
+
+
+        metas: [],
+
+        movimentacoes: []
+
+      };
+
+    }
+
+
+    /* ============================================
+       RENDER DASHBOARD
+    ============================================ */
+
+    function renderizarDashboard(data) {
+
+      // Se passou data por parâmetro, usa ela
+      // Senão, usa a variável global dashboard
+      const dados = data || dashboard;
+
+      if (!dados) {
+        console.error('❌ Nenhum dado para renderizar');
+        return;
+      }
+
+      console.log('📦 RENDERIZANDO DASHBOARD:', dados);
+
+      const usuario = dados.usuario;
+
+      if (!usuario) {
+        console.error('❌ Usuário não encontrado no dashboard');
+        return;
+      }
+
+      // Extrai os dados do usuário com fallback
+      const nome = usuario.nome || 'Amigo';
+      const saldo = Number(usuario.saldo) || 0;
+      const xp = Number(usuario.xp) || 0;
+      const nivel = Number(usuario.nivel) || 1;
+      const meta = Number(usuario.meta) || 100;
+
+      console.log('👤 NOME:', nome);
+      console.log('💰 SALDO:', saldo);
+      console.log('⭐ XP:', xp);
+      console.log('🏆 NÍVEL:', nivel);
+      console.log('🎯 META:', meta);
+
+      // =========================================
+      // 1. NOME DO USUÁRIO
+      // =========================================
+      const userName = document.getElementById('userName');
+      if (userName) {
+        userName.textContent = nome;
+        console.log(`✅ Nome exibido: "${nome}"`);
+      } else {
+        console.warn('⚠️ Elemento #userName não encontrado');
+      }
+
+      // =========================================
+      // 2. SALDO
+      // =========================================
+      atualizarSaldo(saldo);
+
+      // =========================================
+      // 3. XP E NÍVEL
+      // =========================================
+      atualizarXP(xp, nivel);
+
+      // =========================================
+      // 4. CONTAGEM DE INVESTIMENTOS
+      // =========================================
+      const investmentCount = document.getElementById('investmentCount');
+      if (investmentCount) {
+        const totalInvestimentos = dados.investimentos ? dados.investimentos.length : 0;
+        investmentCount.textContent = totalInvestimentos;
+      }
+
+      // =========================================
+      // 5. META
+      // =========================================
+      atualizarMeta(saldo, meta);
+
+      // =========================================
+      // 6. LISTA DE INVESTIMENTOS
+      // =========================================
+      renderizarInvestimentos(dados.investimentos || []);
+
+      // =========================================
+      // 7. LISTA DE CONQUISTAS
+      // =========================================
+      renderizarConquistas(dados.conquistas || []);
+    }
+
+
+    /* ============================================
+       SALDO
+    ============================================ */
+
+    function atualizarSaldo(valor) {
+
+      const elemento =
+        document.getElementById(
+          'balance'
+        );
+
+
+      if (!elemento)
+        return;
+
+
+      if (!balanceVisible) {
+
+        elemento.textContent =
+          '••••••';
+
+        return;
+
+      }
+
+
+      elemento.textContent =
+        formatMoney(valor);
+
+    }
+
+
+    function formatMoney(valor) {
+
+      return Number(
+        valor || 0
+      ).toLocaleString(
+        'pt-BR',
+        {
+
+          style:
+            'currency',
+
+          currency:
+            'BRL'
+
+        }
+      );
+
+    }
+
+
+    function toggleBalance() {
+
+      balanceVisible =
+        !balanceVisible;
+
+
+      if (dashboard) {
+
+        atualizarSaldo(
+          dashboard.usuario.saldo
+        );
+
+      }
+
+    }
+
+
+    /* ============================================
+       XP
+    ============================================ */
+
+    function calcularNivel(xp) {
+
+      if (xp >= 500)
+        return 5;
+
+      if (xp >= 300)
+        return 4;
+
+      if (xp >= 200)
+        return 3;
+
+      if (xp >= 100)
+        return 2;
+
+      return 1;
+
+    }
+
+
+    function atualizarXP(
+      xp,
+      nivel
+    ) {
+
+      const levelEl =
+        document.getElementById(
+          'level'
+        );
+
+
+      const xpValueEl =
+        document.getElementById(
+          'xpValue'
+        );
+
+
+      const xpProgressEl =
+        document.getElementById(
+          'xpProgress'
+        );
+
+
+      const nextLevelEl =
+        document.getElementById(
+          'nextLevel'
+        );
+
+
+      if (levelEl) {
+
+        levelEl.textContent =
+          'Nível ' + nivel;
+
+      }
+
+
+      if (xpValueEl) {
+
+        xpValueEl.textContent =
+          xp + ' XP';
+
+      }
+
+
+      let xpAtual = 0;
+
+      let xpInicial = 0;
+
+      let xpProximo = 100;
+
+
+      if (nivel === 1) {
+
+        xpAtual =
+          xp;
+
+        xpInicial =
+          0;
+
+        xpProximo =
+          100;
+
+      }
+
+      else if (nivel === 2) {
+
+        xpAtual =
+          xp - 100;
+
+        xpInicial =
+          100;
+
+        xpProximo =
+          200;
+
+      }
+
+      else if (nivel === 3) {
+
+        xpAtual =
+          xp - 200;
+
+        xpInicial =
+          200;
+
+        xpProximo =
+          300;
+
+      }
+
+      else if (nivel === 4) {
+
+        xpAtual =
+          xp - 300;
+
+        xpInicial =
+          300;
+
+        xpProximo =
+          500;
+
+      }
+
+      else {
+
+        xpAtual =
+          500;
+
+        xpInicial =
+          500;
+
+        xpProximo =
+          500;
+
+      }
+
+
+      const total =
+        xpProximo -
+        xpInicial;
+
+
+      const progresso =
+        total > 0
+
+          ? Math.min(
+            100,
+            Math.max(
+              0,
+              (xpAtual / total) * 100
+            )
+          )
+
+          : 100;
+
+
+      if (xpProgressEl) {
+
+        xpProgressEl.style.width =
+          progresso + '%';
+
+      }
+
+
+      if (nextLevelEl) {
+
+        nextLevelEl.textContent =
+          nivel >= 5
+
+            ? '🏆 Nível máximo!'
+
+            : `${Math.max(
+              0,
+              xpProximo - xp
+            )} XP para o próximo`;
+
+      }
+
+    }
+
+
+    /* ============================================
+       META
+    ============================================ */
+
+    function atualizarMeta(
+      saldo,
+      meta
+    ) {
+
+      saldo =
+        Number(saldo || 0);
+
+      meta =
+        Number(meta || 100);
+
+
+      const percentual =
+        meta > 0
+
+          ? Math.min(
+            100,
+            (saldo / meta) * 100
+          )
+
+          : 0;
+
+
+      const goalPercent =
+        document.getElementById(
+          'goalPercent'
+        );
+
+
+      const goalProgress =
+        document.getElementById(
+          'goalProgress'
+        );
+
+
+      const goalText =
+        document.getElementById(
+          'goalText'
+        );
+
+
+      if (goalPercent) {
+
+        goalPercent.textContent =
+          Math.round(
+            percentual
+          ) + '%';
+
+      }
+
+
+      if (goalProgress) {
+
+        goalProgress.style.width =
+          percentual + '%';
+
+      }
+
+
+      if (goalText) {
+
+        goalText.textContent =
+          `${formatMoney(
+            saldo
+          )} de ${formatMoney(
+            meta
+          )}`;
+
+      }
+
+    }
+
+
+    /* ============================================
+       NAVEGAÇÃO
+    ============================================ */
+
+    function navigate(screen) {
+
+      document
+        .querySelectorAll(
+          '.screen'
+        )
+        .forEach(
+          el =>
+            el.classList.remove(
+              'active'
+            )
+        );
+
+
+      const target =
+        document.getElementById(
+          'screen-' + screen
+        );
+
+
+      if (target) {
+
+        target.classList.add(
+          'active'
+        );
+
+      }
+
+
+      document
+        .querySelectorAll(
+          '.nav-item'
+        )
+        .forEach(
+          item => {
+
+            item.classList.remove(
+              'active'
+            );
+
+
+            if (
+              item.dataset.screen ===
+              screen
+            ) {
+
+              item.classList.add(
+                'active'
+              );
+
+            }
+
+          }
+        );
+
+
+      const content =
+        document.querySelector(
+          '.content'
+        );
+
+
+      if (content) {
+
+        content.scrollTop =
+          0;
+
+      }
+
+    }
+
+
+    /* ============================================
+       PIX
+    ============================================ */
+
+    function selectAmount(valor) {
+
+      document
+        .querySelectorAll(
+          '.amount-grid button'
+        )
+        .forEach(
+          b =>
+            b.classList.remove(
+              'selected'
+            )
+        );
+
+
+      document
+        .querySelectorAll(
+          '.amount-grid button'
+        )
+        .forEach(
+          b => {
+
+            if (
+              Number(
+                b.dataset.value
+              ) === valor
+            ) {
+
+              b.classList.add(
+                'selected'
+              );
+
+            }
+
+          }
+        );
+
+
+      const customAmount =
+        document.getElementById(
+          'customAmount'
+        );
+
+
+      if (customAmount) {
+
+        customAmount.value =
+          '';
+
+        customAmount.classList
+          .remove('active');
+
+      }
+
+
+      selectedAmount =
+        valor;
+
+    }
+
+
+    function selectCustomAmount(
+      valor
+    ) {
+
+      document
+        .querySelectorAll(
+          '.amount-grid button'
+        )
+        .forEach(
+          b =>
+            b.classList.remove(
+              'selected'
+            )
+        );
+
+
+      const numValor =
+        parseFloat(valor);
+
+
+      const customAmount =
+        document.getElementById(
+          'customAmount'
+        );
+
+
+      if (!customAmount)
+        return;
+
+
+      if (
+        !isNaN(numValor) &&
+        numValor > 0
+      ) {
+
+        selectedAmount =
+          numValor;
+
+        customAmount.classList
+          .add('active');
+
+      }
+
+      else {
+
+        selectedAmount =
+          null;
+
+        customAmount.classList
+          .remove('active');
+
+      }
+
+    }
+
+
+    async function processPix() {
+
+      let valor =
+        selectedAmount;
+
+
+      if (!valor) {
+
+        const customVal =
+          document.getElementById(
+            'customAmount'
+          );
+
+
+        if (
+          customVal &&
+          customVal.value
+        ) {
+
+          valor =
+            parseFloat(
+              customVal.value
+            );
+
+        }
+
+      }
+
+
+      valor =
+        Number(valor);
+
+
+      if (
+        !valor ||
+        valor <= 0
+      ) {
+
+        showToast(
+          '💰 Escolha um valor primeiro!'
+        );
+
+        return;
+
+      }
+
+
+      const button =
+        document.getElementById(
+          'pixButton'
+        );
+
+
+      if (button) {
+
+        button.disabled =
+          true;
+
+        button.textContent =
+          '⏳ PROCESSANDO...';
+
+      }
+
+
+      try {
+
+        await enviarPixParaPlanilha(
+          valor
+        );
+
+
+        /*
+         * Recarrega tudo do backend.
+         */
+
+        await carregarDadosReais();
+
+
+        selectedAmount =
+          null;
+
+
+        const customAmount =
+          document.getElementById(
+            'customAmount'
+          );
+
+
+        if (customAmount) {
+
+          customAmount.value =
+            '';
+
+          customAmount.classList
+            .remove('active');
+
+        }
+
+
+        document
+          .querySelectorAll(
+            '.amount-grid button'
+          )
+          .forEach(
+            b =>
+              b.classList.remove(
+                'selected'
+              )
+          );
+
+
+        playMoneySound();
+
+        celebration();
+
+
+        showToast(
+          `🎉 PIX recebido! +${formatMoney(valor)}`
+        );
+
+
+      } catch (error) {
+
+        console.error(
+          'Erro no PIX:',
+          error
+        );
+
+
+        showToast(
+          '❌ Erro ao processar PIX. Tente novamente.'
+        );
+
+      }
+
+
+      if (button) {
+
+        button.disabled =
+          false;
+
+        button.textContent =
+          '💸 CONFIRMAR PIX';
+
+      }
+
+    }
+
+
+    /* ============================================
+       INVESTIMENTOS
+    ============================================ */
+
+    function renderizarInvestimentos(investimentos) {
+
+      const container =
+        document.getElementById(
+          'investmentsList'
+        );
+
+
+      if (!container)
+        return;
+
+
+      const lista =
+        investimentos || [];
+
+
+      if (
+        !lista ||
+        lista.length === 0
+      ) {
+
+        container.innerHTML =
+
+          `<div class="loading">
+            📭<br><br>
+            Você ainda não tem investimentos.
+          </div>`;
+
+        return;
+
+      }
+
+
+      container.innerHTML =
+        '';
+
+
+      lista.forEach(
+        investimento => {
+
+          const valorAtual =
+            Number(
+              investimento[
+              'Valor atual'
+              ] || 0
+            );
+
+
+          const rendimento =
+            Number(
+              investimento[
+              'Rendimento'
+              ] || 0
+            );
+
+
+          const item =
+            document.createElement(
+              'div'
+            );
+
+
+          item.className =
+            'investment-item';
+
+
+          item.innerHTML = `
+
+            <div class="investment-header">
+
+              <div>
+
+                <div class="investment-name">
+                  📈
+                  ${investimento['Ativo'] || 'Investimento'}
+                </div>
+
+                <div class="investment-type">
+                  ${investimento['Tipo'] || ''}
+                </div>
+
+              </div>
+
+              <div class="investment-value">
+                ${formatMoney(valorAtual)}
+              </div>
+
+            </div>
+
+
+            <div class="investment-data">
+
+              <div>
+
+                <span>
+                  Quantidade
+                </span>
+
+                <strong>
+                  ${investimento['Quantidade'] || 0}
+                </strong>
+
+              </div>
+
+
+              <div>
+
+                <span>
+                  Preço médio
+                </span>
+
+                <strong>
+                  ${formatMoney(
+            investimento['Preço médio'] || 0
+          )}
+                </strong>
+
+              </div>
+
+
+              <div>
+
+                <span>
+                  Investido
+                </span>
+
+                <strong>
+                  ${formatMoney(
+            investimento['Valor investido'] || 0
+          )}
+                </strong>
+
+              </div>
+
+
+              <div>
+
+                <span>
+                  Resultado
+                </span>
+
+                <strong>
+                  ${formatMoney(
+            rendimento
+          )}
+                </strong>
+
+              </div>
+
+            </div>
+
+          `;
+
+
+          container.appendChild(
+            item
+          );
+
+        }
+      );
+
+    }
+
+
+    /* ============================================
+       CONQUISTAS
+    ============================================ */
+
+    function renderizarConquistas(conquistas) {
+
+      const container =
+        document.getElementById(
+          'achievementsList'
+        );
+
+
+      if (!container)
+        return;
+
+
+      const lista =
+        conquistas || [];
+
+
+      if (
+        !lista ||
+        lista.length === 0
+      ) {
+
+        container.innerHTML =
+
+          `<div class="loading">
+            🏆<br><br>
+            Nenhuma conquista ainda.
+          </div>`;
+
+        return;
+
+      }
+
+
+      container.innerHTML =
+        '';
+
+
+      lista.forEach(
+        conquista => {
+
+          const unlocked =
+            String(
+              conquista.Status || ''
+            ).toUpperCase() ===
+            'DESBLOQUEADA';
+
+
+          const item =
+            document.createElement(
+              'div'
+            );
+
+
+          item.className =
+            'achievement' +
+            (
+              unlocked
+                ? ''
+                : ' locked'
+            );
+
+
+          item.innerHTML = `
+
+            <div class="achievement-icon">
+              ${unlocked
+              ? '🏆'
+              : '🔒'
+            }
+            </div>
+
+            <div>
+
+              <strong>
+                ${conquista.Nome ||
+            'Conquista'
+            }
+              </strong>
+
+              <p>
+                ${conquista.Descrição ||
+            ''
+            }
+              </p>
+
+            </div>
+
+          `;
+
+
+          container.appendChild(
+            item
+          );
+
+        }
+      );
+
+    }
+
+
+    /* ============================================
+       CELEBRAÇÃO
+    ============================================ */
+
+    function celebration() {
+
+      const container =
+        document.getElementById(
+          'celebration'
+        );
+
+
+      if (!container)
+        return;
+
+
+      const emojis = [
+
+        '🪙',
+        '💰',
+        '⭐',
+        '🎉',
+        '🚀'
+
+      ];
+
+
+      playFogosSound();
+
+
+      for (
+        let i = 0;
+        i < 35;
+        i++
+      ) {
+
+        const coin =
+          document.createElement(
+            'div'
+          );
+
+
+        coin.className =
+          'coin';
+
+
+        coin.textContent =
+          emojis[
+          Math.floor(
+            Math.random() *
+            emojis.length
+          )
+          ];
+
+
+        coin.style.left =
+          Math.random() *
+          100 +
+          '%';
+
+
+        coin.style.animationDelay =
+          Math.random() *
+          .5 +
+          's';
+
+
+        container.appendChild(
+          coin
+        );
+
+
+        setTimeout(
+          () =>
+            coin.remove(),
+          2200
+        );
+
+      }
+
+    }
+
+  </script>
 
 </body>
+
 </html>
