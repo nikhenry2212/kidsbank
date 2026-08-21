@@ -81,7 +81,8 @@
 
 
     button,
-    input {
+    input,
+    select {
 
       font-family: inherit;
 
@@ -507,6 +508,240 @@
 
 
     /* ============================================
+       MODAL - INVESTIMENTO
+    ============================================ */
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 300;
+      padding: 20px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .modal-content {
+      background: var(--card-bg, #fff);
+      border-radius: 24px;
+      max-width: 460px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      padding: 0;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border-color, #eee);
+    }
+
+    .modal-header h2 {
+      font-size: 20px;
+      color: var(--text-color);
+    }
+
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: transparent;
+      font-size: 20px;
+      color: var(--muted-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      background: var(--border-color, #f0f0f0);
+    }
+
+    .modal-body {
+      padding: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-color);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      height: 48px;
+      padding: 0 14px;
+      border: 2px solid var(--border-color, #ddd);
+      border-radius: 12px;
+      font-size: 16px;
+      background: var(--card-bg, #fff);
+      color: var(--text-color);
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--primary-color);
+      outline: none;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .modal-footer {
+      display: flex;
+      gap: 12px;
+      padding: 16px 24px 24px;
+      border-top: 1px solid var(--border-color, #eee);
+    }
+
+    .modal-btn {
+      flex: 1;
+      height: 48px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .modal-btn.cancel {
+      background: var(--border-color, #f0f0f0);
+      color: var(--text-color);
+    }
+
+    .modal-btn.cancel:active {
+      transform: scale(0.97);
+    }
+
+    .modal-btn.confirm {
+      background: var(--primary-color);
+      color: white;
+    }
+
+    .modal-btn.confirm:active {
+      transform: scale(0.97);
+    }
+
+    .modal-btn.confirm:disabled {
+      opacity: 0.6;
+      transform: none;
+    }
+
+
+    /* ============================================
+       INVESTIMENTOS - VISUALIZAÇÃO AGRUPADA
+    ============================================ */
+
+    .investment-resumo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .resumo-item {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #f6f7ff;
+      text-align: center;
+    }
+
+    .resumo-item span {
+      display: block;
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .resumo-item strong {
+      display: block;
+      font-size: 15px;
+      margin-top: 3px;
+      color: var(--text-color);
+    }
+
+    .resumo-item.positivo strong {
+      color: #19c37d;
+    }
+
+    .resumo-item.negativo strong {
+      color: #ff5ca8;
+    }
+
+    .compras-detalhe {
+      margin-top: 14px;
+      border-top: 1px solid var(--border-color, #eee);
+      padding-top: 12px;
+    }
+
+    .compras-header {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .compras-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .compra-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--card-bg, #f8f9fa);
+      font-size: 12px;
+      color: var(--text-color);
+    }
+
+    .compra-item .compra-valor {
+      font-weight: 600;
+      color: var(--primary-color);
+    }
+
+    .compra-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--primary-color, #5b5bf7);
+      font-size: 13px;
+      font-weight: 600;
+      color: white;
+      margin-top: 4px;
+    }
+
+    .compra-total .compra-valor {
+      color: white;
+    }
+
+
+    /* ============================================
        TEMAS - CORES
     ============================================ */
 
@@ -727,6 +962,18 @@
       background: color-mix(in srgb, var(--card-bg) 90%, var(--text-color) 10%) !important;
     }
 
+    body .investment-resumo .resumo-item {
+      background: color-mix(in srgb, var(--card-bg) 85%, var(--text-color) 15%) !important;
+    }
+
+    body .compra-item {
+      background: color-mix(in srgb, var(--card-bg) 80%, var(--text-color) 20%) !important;
+    }
+
+    body .compra-total {
+      background: var(--primary-color) !important;
+    }
+
     body .achievement {
       background: var(--card-bg) !important;
       border: 1px solid var(--border-color, transparent);
@@ -756,6 +1003,41 @@
     body .xp-bar,
     body .goal-bar {
       background: color-mix(in srgb, var(--card-bg) 70%, var(--text-color) 30%) !important;
+    }
+
+    body .modal-content {
+      background: var(--card-bg) !important;
+      color: var(--text-color) !important;
+      border-color: var(--border-color, transparent) !important;
+    }
+
+    body .modal-header {
+      border-color: var(--border-color, transparent) !important;
+    }
+
+    body .modal-footer {
+      border-color: var(--border-color, transparent) !important;
+    }
+
+    body .modal-close {
+      color: var(--text-color) !important;
+    }
+
+    body .form-group input,
+    body .form-group select {
+      background: var(--card-bg) !important;
+      color: var(--text-color) !important;
+      border-color: var(--border-color, transparent) !important;
+    }
+
+    body .form-group input:focus,
+    body .form-group select:focus {
+      border-color: var(--primary-color) !important;
+    }
+
+    body .modal-btn.cancel {
+      background: color-mix(in srgb, var(--card-bg) 80%, var(--text-color) 20%) !important;
+      color: var(--text-color) !important;
     }
 
 
@@ -1304,6 +1586,13 @@
     .pix-card .action-icon {
 
       background: #e5fff4;
+
+    }
+
+
+    .add-investment-card .action-icon {
+
+      background: #e8f5e9;
 
     }
 
@@ -1899,6 +2188,29 @@
 
 
     /* ============================================
+       PAGAR (GASTAR)
+    ============================================ */
+
+    .pagar-button {
+      background:
+        linear-gradient(135deg,
+          #ff6b6b,
+          #e83a2e) !important;
+      box-shadow:
+        0 10px 25px rgba(232, 58, 46, .3) !important;
+    }
+
+    .pagar-button:active {
+      transform: scale(.98);
+    }
+
+    .pagar-button:disabled {
+      opacity: .6;
+      transform: none;
+    }
+
+
+    /* ============================================
        ACHIEVEMENTS
     ============================================ */
 
@@ -2350,6 +2662,51 @@
         height: 40px;
       }
 
+      .modal-content {
+        margin: 10px;
+        border-radius: 18px;
+      }
+
+      .modal-header {
+        padding: 16px 18px;
+      }
+
+      .modal-body {
+        padding: 18px;
+      }
+
+      .modal-footer {
+        padding: 14px 18px 18px;
+        flex-direction: column;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .investment-resumo {
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
+
+      .resumo-item {
+        padding: 8px 10px;
+      }
+
+      .resumo-item strong {
+        font-size: 13px;
+      }
+
+      .compra-item {
+        font-size: 11px;
+        padding: 4px 8px;
+      }
+
+      .compra-total {
+        font-size: 12px;
+        padding: 6px 8px;
+      }
+
     }
 
 
@@ -2532,6 +2889,73 @@
       🦄 Unicórnio
 
     </button>
+
+  </div>
+
+
+  <!-- =========================================
+       MODAL - NOVO INVESTIMENTO
+  ========================================== -->
+
+  <div class="modal-overlay" id="modalInvestimento" onclick="fecharModalInvestimento(event)">
+
+    <div class="modal-content" onclick="event.stopPropagation()">
+
+      <div class="modal-header">
+        <h2>📈 Novo Investimento</h2>
+        <button class="modal-close" onclick="fecharModalInvestimento()">✕</button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="form-group">
+          <label>Ativo *</label>
+          <input id="invAtivo" type="text" placeholder="Ex: GARE11, B3SA3" required>
+        </div>
+
+        <div class="form-group">
+          <label>Tipo *</label>
+          <select id="invTipo">
+            <option value="">Selecione...</option>
+            <option value="FII">FII</option>
+            <option value="AÇÃO">Ação</option>
+            <option value="ETF">ETF</option>
+            <option value="CRIPTO">Criptomoeda</option>
+            <option value="RENDA FIXA">Renda Fixa</option>
+            <option value="OUTRO">Outro</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Quantidade *</label>
+            <input id="invQuantidade" type="number" min="0.01" step="0.01" placeholder="0,00" required>
+          </div>
+          <div class="form-group">
+            <label>Preço médio (R$) *</label>
+            <input id="invPreco" type="number" min="0.01" step="0.01" placeholder="0,00" required>
+          </div>
+        </div>
+
+        <div class="form-group" style="background: var(--card-bg); border-radius: 12px; padding: 12px; border: 1px solid var(--border-color, #ddd);">
+          <label style="font-weight: bold;">💰 Valor total investido</label>
+          <div id="invTotalPreview" style="font-size: 24px; font-weight: 800; color: var(--primary-color);">R$ 0,00</div>
+          <small style="color: var(--muted);">(Quantidade × Preço médio)</small>
+        </div>
+
+        <div class="form-group" style="background: #fff3cd; border-radius: 12px; padding: 12px; border: 1px solid #ffc107;">
+          <label style="font-weight: bold;">💰 Saldo disponível</label>
+          <div id="invSaldoDisponivel" style="font-size: 20px; font-weight: 800; color: #856404;">R$ 0,00</div>
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <button class="modal-btn cancel" onclick="fecharModalInvestimento()">Cancelar</button>
+        <button class="modal-btn confirm" onclick="confirmarInvestimento()">✅ Confirmar Investimento</button>
+      </div>
+
+    </div>
 
   </div>
 
@@ -2735,6 +3159,32 @@
           </button>
 
 
+          <!-- 🔥 BOTÃO ADICIONAR INVESTIMENTO -->
+          <button class="action-card add-investment-card" onclick="abrirModalInvestimento()" style="border: 2px dashed var(--primary-color);">
+
+            <div class="action-icon" style="background: #e8f5e9;">
+              ➕
+            </div>
+
+            <div>
+
+              <span>
+                Novo investimento
+              </span>
+
+              <strong style="font-size: 14px;">
+                Adicionar
+              </strong>
+
+            </div>
+
+            <div class="arrow">
+              →
+            </div>
+
+          </button>
+
+
         </div>
 
 
@@ -2873,7 +3323,7 @@
 
 
       <!-- =======================================
-           PIX
+           PIX (RECEBER)
       ======================================== -->
 
       <section id="screen-pix" class="screen">
@@ -2899,7 +3349,7 @@
             </span>
 
             <h2>
-              Colocar dinheiro
+              Receber dinheiro
             </h2>
 
           </div>
@@ -2960,6 +3410,99 @@
 
         <button id="pixButton" class="primary-button" onclick="processPix()">
           💸 CONFIRMAR PIX
+        </button>
+
+      </section>
+
+
+      <!-- =======================================
+           PAGAR (GASTAR)
+      ======================================== -->
+
+      <section id="screen-pagar" class="screen">
+
+        <!-- GIF DE CARREGAMENTO POR TEMA -->
+        <div class="theme-gif-container" id="themeGifContainer5">
+          <img id="themeGifImage5" src="" alt="GIF do tema" loading="lazy">
+          <div class="loading-gif" id="loadingGif5">
+            <img src="https://cdn.pixabay.com/animation/2024/12/02/02/56/02-56-03-27_512.gif" alt="Carregando...">
+          </div>
+        </div>
+
+        <div class="screen-title">
+
+          <button class="back-button" onclick="navigate('home')">
+            ←
+          </button>
+
+          <div>
+
+            <span>
+              💳
+            </span>
+
+            <h2>
+              Pagar
+            </h2>
+
+          </div>
+
+        </div>
+
+
+        <div class="pix-intro">
+
+          <div class="big-icon">
+            💳
+          </div>
+
+          <h2>
+            Vai gastar seu dinheiro?
+          </h2>
+
+          <p>
+            Escolha quanto você quer gastar
+            do seu KidsBank.
+          </p>
+
+        </div>
+
+
+        <div class="amount-grid">
+
+          <button data-value="5" onclick="selectAmountPagar(5)">
+            R$ 5
+          </button>
+
+          <button data-value="10" onclick="selectAmountPagar(10)">
+            R$ 10
+          </button>
+
+          <button data-value="20" onclick="selectAmountPagar(20)">
+            R$ 20
+          </button>
+
+          <button data-value="50" onclick="selectAmountPagar(50)">
+            R$ 50
+          </button>
+
+        </div>
+
+
+        <div class="custom-amount">
+
+          <label>
+            Outro valor
+          </label>
+
+          <input id="customAmountPagar" type="number" min="0.01" step="0.01" placeholder="R$ 0,00"
+            oninput="selectCustomAmountPagar(this.value)">
+
+        </div>
+
+
+        <button id="pagarButton" class="primary-button pagar-button" onclick="processPagar()">
+          💳 CONFIRMAR PAGAMENTO
         </button>
 
       </section>
@@ -3054,7 +3597,20 @@
         </span>
 
         <small>
-          PIX
+          Receber
+        </small>
+
+      </button>
+
+
+      <button class="nav-item" data-screen="pagar" onclick="navigate('pagar')">
+
+        <span>
+          💳
+        </span>
+
+        <small>
+          Pagar
         </small>
 
       </button>
@@ -3631,6 +4187,136 @@
 
 
     /* ============================================
+       MODAL - NOVO INVESTIMENTO
+    ============================================ */
+
+    let investimentoEditando = null;
+
+    function abrirModalInvestimento() {
+      const modal = document.getElementById('modalInvestimento');
+      modal.classList.add('open');
+
+      // Limpa os campos
+      document.getElementById('invAtivo').value = '';
+      document.getElementById('invTipo').value = '';
+      document.getElementById('invQuantidade').value = '';
+      document.getElementById('invPreco').value = '';
+      document.getElementById('invTotalPreview').textContent = 'R$ 0,00';
+
+      // Atualiza saldo disponível
+      if (dashboard && dashboard.usuario) {
+        document.getElementById('invSaldoDisponivel').textContent = formatMoney(dashboard.usuario.saldo);
+      }
+
+      // Adiciona listeners para calcular total
+      document.getElementById('invQuantidade').addEventListener('input', calcularTotalInvestimento);
+      document.getElementById('invPreco').addEventListener('input', calcularTotalInvestimento);
+
+      // Foca no primeiro campo
+      setTimeout(() => document.getElementById('invAtivo').focus(), 100);
+    }
+
+    function fecharModalInvestimento(event) {
+      if (event && event.target !== event.currentTarget) return;
+      document.getElementById('modalInvestimento').classList.remove('open');
+    }
+
+    function calcularTotalInvestimento() {
+      const qtd = parseFloat(document.getElementById('invQuantidade').value) || 0;
+      const preco = parseFloat(document.getElementById('invPreco').value) || 0;
+      const total = qtd * preco;
+      document.getElementById('invTotalPreview').textContent = formatMoney(total);
+    }
+
+    async function confirmarInvestimento() {
+      const ativo = document.getElementById('invAtivo').value.trim();
+      const tipo = document.getElementById('invTipo').value;
+      const quantidade = parseFloat(document.getElementById('invQuantidade').value);
+      const precoMedio = parseFloat(document.getElementById('invPreco').value);
+
+      // Validações
+      if (!ativo) {
+        showToast('📈 Digite o nome do ativo!');
+        document.getElementById('invAtivo').focus();
+        return;
+      }
+      if (!tipo) {
+        showToast('📈 Selecione o tipo do ativo!');
+        document.getElementById('invTipo').focus();
+        return;
+      }
+      if (!quantidade || quantidade <= 0) {
+        showToast('📈 Digite uma quantidade válida!');
+        document.getElementById('invQuantidade').focus();
+        return;
+      }
+      if (!precoMedio || precoMedio <= 0) {
+        showToast('📈 Digite um preço médio válido!');
+        document.getElementById('invPreco').focus();
+        return;
+      }
+
+      const valorTotal = quantidade * precoMedio;
+
+      // Verifica saldo
+      if (dashboard && dashboard.usuario.saldo < valorTotal) {
+        showToast(`❌ Saldo insuficiente! Você tem ${formatMoney(dashboard.usuario.saldo)}`);
+        return;
+      }
+
+      const button = document.querySelector('.modal-btn.confirm');
+      button.disabled = true;
+      button.textContent = '⏳ PROCESSANDO...';
+
+      try {
+        await fetch(WEBAPP_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            action: 'adicionarInvestimento',
+            ativo: ativo,
+            tipo: tipo,
+            quantidade: quantidade,
+            precoMedio: precoMedio
+          })
+        });
+
+        // Recarrega os dados
+        await carregarDadosReais();
+
+        // Fecha o modal
+        fecharModalInvestimento();
+
+        // Mostra mensagem de sucesso
+        showToast(`🎉 Investimento em ${ativo} realizado!`);
+        celebration();
+
+      } catch (error) {
+        console.error('Erro ao adicionar investimento:', error);
+        showToast('❌ Erro ao adicionar investimento. Tente novamente.');
+      }
+
+      button.disabled = false;
+      button.textContent = '✅ Confirmar Investimento';
+    }
+
+    // Adiciona suporte para tecla Enter no formulário
+    document.addEventListener('DOMContentLoaded', function() {
+      const inputs = document.querySelectorAll('#modalInvestimento input, #modalInvestimento select');
+      inputs.forEach(input => {
+        input.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter') {
+            confirmarInvestimento();
+          }
+        });
+      });
+    });
+
+
+    /* ============================================
        CONFIGURAÇÃO
     ============================================ */
 
@@ -3888,6 +4574,8 @@
 
     let selectedAmount = null;
 
+    let selectedAmountPagar = null;
+
     let balanceVisible = true;
 
     let isLoading = false;
@@ -4019,7 +4707,7 @@
 
 
     /* ============================================
-       CARREGAR DADOS REAIS - VIA API PÚBLICA
+       CARREGAR DADOS REAIS - VIA WEB APP (CORRIGIDO)
     ============================================ */
 
     async function carregarDadosReais() {
@@ -4029,216 +4717,52 @@
 
       try {
 
-        console.log(
-          '📊 INÍCIO - Carregando dados da planilha...'
-        );
+        console.log('📊 INÍCIO - Carregando dados via Web App...');
 
+        // 🔥 USA O WEB APP PARA LER OS DADOS
+        const response = await fetch(WEBAPP_URL + '?action=getDashboard');
 
-        const [
-          config,
-          investimentos,
-          conquistas,
-          movimentacoes
-        ] =
-          await Promise.all([
-
-            getSheetData(
-              'CONFIG'
-            ),
-
-            getSheetData(
-              'INVESTIMENTOS'
-            ),
-
-            getSheetData(
-              'CONQUISTAS'
-            ),
-
-            getSheetData(
-              'MOVIMENTACOES'
-            )
-
-          ]);
-
-
-        console.log(
-          '🔍 CONFIG RAW:',
-          config
-        );
-
-
-        const dados = {};
-
-
-        if (
-          config &&
-          config.length > 0
-        ) {
-
-          config.forEach(
-            (row, index) => {
-
-              const values =
-                Object.values(
-                  row
-                );
-
-              console.log(
-                `📌 Linha ${index + 1}:`,
-                values
-              );
-
-
-              if (
-                values.length >= 2
-              ) {
-
-                const chave =
-                  String(
-                    values[0] ||
-                    ''
-                  ).trim();
-
-                const valor =
-                  values[1];
-
-
-                if (
-                  chave &&
-                  chave !==
-                  'Campo' &&
-                  chave !==
-                  'Campo Nome'
-                ) {
-
-                  dados[chave] =
-                    valor;
-
-                  console.log(
-                    `  ${chave} = ${valor}`
-                  );
-
-                }
-
-              }
-
-            }
-          );
-
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}: ${response.statusText}`);
         }
 
+        const text = await response.text();
+        console.log('📄 Resposta bruta:', text.substring(0, 200) + '...');
 
-        console.log(
-          '📋 DADOS EXTRAÍDOS:',
-          dados
-        );
+        let data;
+        try {
+          data = JSON.parse(text);
+        } catch (e) {
+          console.error('❌ Não é JSON:', text);
+          throw new Error('Resposta não é JSON válido');
+        }
 
+        console.log('📦 DASHBOARD RECEBIDO:', data);
 
-        const usuario = {
+        if (data.error) {
+          throw new Error(data.error);
+        }
 
-          nome:
-            dados['Nome'] ||
-            dados['nome'] ||
-            'Amigo',
+        if (!data.usuario) {
+          throw new Error('Dados do usuário não encontrados');
+        }
 
-          saldo:
-            Number(
-              dados['Saldo'] ||
-              dados['saldo'] ||
-              0
-            ),
-
-          xp:
-            Number(
-              dados['XP'] ||
-              dados['xp'] ||
-              0
-            ),
-
-          nivel:
-            Number(
-              dados['Nivel'] ||
-              dados['nível'] ||
-              dados['Nível'] ||
-              1
-            ),
-
-          meta:
-            Number(
-              dados['Meta'] ||
-              dados['meta'] ||
-              100
-            )
-
-        };
-
-
-        console.log(
-          '👤 USUÁRIO FINAL:',
-          usuario
-        );
-
-
-        usuario.nivel =
-          calcularNivel(
-            usuario.xp
-          );
-
-
-        dashboard = {
-
-          usuario:
-
-            usuario,
-
-          investimentos:
-            investimentos || [],
-
-          conquistas:
-            conquistas || [],
-
-          metas: [],
-
-          movimentacoes:
-            movimentacoes || []
-
-        };
-
-
-        renderizarDashboard(
-          dashboard
-        );
-
-
-        showToast(
-          `👋 Olá, ${usuario.nome}!`
-        );
+        dashboard = data;
+        renderizarDashboard(dashboard);
+        showToast(`👋 Olá, ${data.usuario.nome || 'Amigo'}!`);
 
         // Oculta o loading após carregar
         toggleLoading(false);
 
-
       } catch (error) {
+        console.error('❌ Erro ao carregar dados via Web App:', error);
+        showToast('⚠️ Erro ao carregar dados. Usando modo offline.');
 
-        console.error(
-          '❌ Erro:',
-          error
-        );
-
-        dashboard =
-          getMockData();
-
-        renderizarDashboard(
-          dashboard
-        );
-
-        showToast(
-          '⚠️ Usando dados offline'
-        );
+        dashboard = getMockData();
+        renderizarDashboard(dashboard);
 
         // Oculta o loading mesmo em caso de erro
         toggleLoading(false);
-
       }
 
     }
@@ -4852,7 +5376,7 @@
 
 
     /* ============================================
-       PIX
+       PIX (RECEBER)
     ============================================ */
 
     function selectAmount(valor) {
@@ -5010,7 +5534,7 @@
       ) {
 
         showToast(
-          '💰 Escolha um valor primeiro!'
+          '💰 Escolha um valor para receber!'
         );
 
         return;
@@ -5121,170 +5645,408 @@
 
 
     /* ============================================
-       INVESTIMENTOS
+       PAGAR (GASTAR)
     ============================================ */
 
-    function renderizarInvestimentos(investimentos) {
+    function selectAmountPagar(valor) {
 
-      const container =
-        document.getElementById(
-          'investmentsList'
+      document
+        .querySelectorAll(
+          '#screen-pagar .amount-grid button'
+        )
+        .forEach(
+          b =>
+            b.classList.remove(
+              'selected'
+            )
         );
 
 
-      if (!container)
+      document
+        .querySelectorAll(
+          '#screen-pagar .amount-grid button'
+        )
+        .forEach(
+          b => {
+
+            if (
+              Number(
+                b.dataset.value
+              ) === valor
+            ) {
+
+              b.classList.add(
+                'selected'
+              );
+
+            }
+
+          }
+        );
+
+
+      const customAmount =
+        document.getElementById(
+          'customAmountPagar'
+        );
+
+
+      if (customAmount) {
+
+        customAmount.value =
+          '';
+
+        customAmount.classList
+          .remove('active');
+
+      }
+
+
+      selectedAmountPagar =
+        valor;
+
+    }
+
+
+    function selectCustomAmountPagar(
+      valor
+    ) {
+
+      document
+        .querySelectorAll(
+          '#screen-pagar .amount-grid button'
+        )
+        .forEach(
+          b =>
+            b.classList.remove(
+              'selected'
+            )
+        );
+
+
+      const numValor =
+        parseFloat(valor);
+
+
+      const customAmount =
+        document.getElementById(
+          'customAmountPagar'
+        );
+
+
+      if (!customAmount)
         return;
 
 
-      const lista =
-        investimentos || [];
+      if (
+        !isNaN(numValor) &&
+        numValor > 0
+      ) {
+
+        selectedAmountPagar =
+          numValor;
+
+        customAmount.classList
+          .add('active');
+
+      }
+
+      else {
+
+        selectedAmountPagar =
+          null;
+
+        customAmount.classList
+          .remove('active');
+
+      }
+
+    }
+
+
+    async function processPagar() {
+
+      let valor =
+        selectedAmountPagar;
+
+
+      if (!valor) {
+
+        const customVal =
+          document.getElementById(
+            'customAmountPagar'
+          );
+
+
+        if (
+          customVal &&
+          customVal.value
+        ) {
+
+          valor =
+            parseFloat(
+              customVal.value
+            );
+
+        }
+
+      }
+
+
+      valor =
+        Number(valor);
 
 
       if (
-        !lista ||
-        lista.length === 0
+        !valor ||
+        valor <= 0
       ) {
 
-        container.innerHTML =
-
-          `<div class="loading">
-            📭<br><br>
-            Você ainda não tem investimentos.
-          </div>`;
+        showToast(
+          '💳 Escolha um valor para gastar!'
+        );
 
         return;
 
       }
 
 
-      container.innerHTML =
-        '';
+      // Verifica se tem saldo suficiente
+      if (
+        dashboard &&
+        dashboard.usuario.saldo < valor
+      ) {
+
+        showToast(
+          `❌ Saldo insuficiente! Você tem ${formatMoney(dashboard.usuario.saldo)}`
+        );
+
+        return;
+
+      }
 
 
-      lista.forEach(
-        investimento => {
-
-          const valorAtual =
-            Number(
-              investimento[
-              'Valor atual'
-              ] || 0
-            );
+      const button =
+        document.getElementById(
+          'pagarButton'
+        );
 
 
-          const rendimento =
-            Number(
-              investimento[
-              'Rendimento'
-              ] || 0
-            );
+      if (button) {
+
+        button.disabled =
+          true;
+
+        button.textContent =
+          '⏳ PROCESSANDO...';
+
+      }
 
 
-          const item =
-            document.createElement(
-              'div'
-            );
+      try {
+
+        // Envia para o backend
+        await fetch(
+          WEBAPP_URL,
+          {
+            method: 'POST',
+
+            mode: 'no-cors',
+
+            headers: {
+              'Content-Type':
+                'application/json'
+            },
+
+            body: JSON.stringify({
+
+              action: 'pagar',
+
+              valor: valor
+
+            })
+
+          }
+        );
 
 
-          item.className =
-            'investment-item';
+        // Recarrega os dados
+        await carregarDadosReais();
 
 
-          item.innerHTML = `
-
-            <div class="investment-header">
-
-              <div>
-
-                <div class="investment-name">
-                  📈
-                  ${investimento['Ativo'] || 'Investimento'}
-                </div>
-
-                <div class="investment-type">
-                  ${investimento['Tipo'] || ''}
-                </div>
-
-              </div>
-
-              <div class="investment-value">
-                ${formatMoney(valorAtual)}
-              </div>
-
-            </div>
+        // Limpa seleção
+        selectedAmountPagar =
+          null;
 
 
-            <div class="investment-data">
-
-              <div>
-
-                <span>
-                  Quantidade
-                </span>
-
-                <strong>
-                  ${investimento['Quantidade'] || 0}
-                </strong>
-
-              </div>
-
-
-              <div>
-
-                <span>
-                  Preço médio
-                </span>
-
-                <strong>
-                  ${formatMoney(
-            investimento['Preço médio'] || 0
-          )}
-                </strong>
-
-              </div>
-
-
-              <div>
-
-                <span>
-                  Investido
-                </span>
-
-                <strong>
-                  ${formatMoney(
-            investimento['Valor investido'] || 0
-          )}
-                </strong>
-
-              </div>
-
-
-              <div>
-
-                <span>
-                  Resultado
-                </span>
-
-                <strong>
-                  ${formatMoney(
-            rendimento
-          )}
-                </strong>
-
-              </div>
-
-            </div>
-
-          `;
-
-
-          container.appendChild(
-            item
+        const customAmount =
+          document.getElementById(
+            'customAmountPagar'
           );
 
-        }
-      );
 
+        if (customAmount) {
+
+          customAmount.value =
+            '';
+
+          customAmount.classList
+            .remove('active');
+
+        }
+
+
+        document
+          .querySelectorAll(
+            '#screen-pagar .amount-grid button'
+          )
+          .forEach(
+            b =>
+              b.classList.remove(
+                'selected'
+              )
+          );
+
+
+        // Toca som e comemora
+        playMoneySound();
+
+        celebration();
+
+
+        showToast(
+          `💳 Pagamento de ${formatMoney(valor)} realizado!`
+        );
+
+
+      } catch (error) {
+
+        console.error(
+          'Erro no pagamento:',
+          error
+        );
+
+
+        showToast(
+          '❌ Erro ao processar pagamento. Tente novamente.'
+        );
+
+      }
+
+
+      if (button) {
+
+        button.disabled =
+          false;
+
+        button.textContent =
+          '💳 CONFIRMAR PAGAMENTO';
+
+      }
+
+    }
+
+
+    /* ============================================
+       INVESTIMENTOS - RENDERIZAÇÃO AGRUPADA
+    ============================================ */
+
+    function renderizarInvestimentos(investimentos) {
+      const container = document.getElementById('investmentsList');
+      if (!container) return;
+
+      const lista = investimentos || [];
+
+      if (!lista || lista.length === 0) {
+        container.innerHTML =
+          `<div class="loading">
+            📭<br><br>
+            Você ainda não tem investimentos.
+            <br><br>
+            <button onclick="abrirModalInvestimento()" style="background: var(--primary-color); color: white; padding: 10px 24px; border-radius: 14px; font-weight: bold; margin-top: 12px; border: none; cursor: pointer;">
+              ➕ Adicionar investimento
+            </button>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = '';
+
+      lista.forEach(investimento => {
+        const valorAtual = Number(investimento.valorAtual || 0);
+        const valorInvestido = Number(investimento.valorInvestido || 0);
+        const rendimento = Number(investimento.rendimento || 0);
+        const rentabilidade = Number(investimento.rentabilidade || 0);
+        const quantidade = Number(investimento.quantidade || 0);
+        const precoMedio = Number(investimento.precoMedio || 0);
+        const precoAtual = Number(investimento.precoAtual || 0);
+        const tipo = investimento.tipo || '';
+        const ativo = investimento.ativo || 'Investimento';
+        const compras = investimento.compras || [];
+
+        const isRentavel = rendimento > 0;
+        const isPerda = rendimento < 0;
+
+        const item = document.createElement('div');
+        item.className = 'investment-item';
+        
+        item.innerHTML = `
+          <div class="investment-header">
+            <div>
+              <div class="investment-name">📈 ${ativo}</div>
+              <div class="investment-type">${tipo}</div>
+            </div>
+            <div class="investment-value" style="color: ${isRentavel ? '#19c37d' : isPerda ? '#ff5ca8' : 'var(--text-color)'};">
+              ${formatMoney(valorAtual)}
+            </div>
+          </div>
+
+          <!-- Cards de resumo -->
+          <div class="investment-resumo">
+            <div class="resumo-item">
+              <span>📊 Quantidade</span>
+              <strong>${quantidade}</strong>
+            </div>
+            <div class="resumo-item">
+              <span>💰 Preço médio</span>
+              <strong>${formatMoney(precoMedio)}</strong>
+            </div>
+            <div class="resumo-item">
+              <span>📈 Preço atual</span>
+              <strong>${formatMoney(precoAtual)}</strong>
+            </div>
+            <div class="resumo-item ${isRentavel ? 'positivo' : isPerda ? 'negativo' : ''}">
+              <span>📊 Resultado</span>
+              <strong>${formatMoney(rendimento)} (${rentabilidade.toFixed(2)}%)</strong>
+            </div>
+          </div>
+
+          <!-- Detalhe das compras -->
+          ${compras.length > 1 ? `
+            <div class="compras-detalhe">
+              <div class="compras-header">
+                <span>📋 Composição do preço médio</span>
+              </div>
+              <div class="compras-lista">
+                ${compras.map((compra, idx) => `
+                  <div class="compra-item">
+                    <span>Compra ${idx + 1}</span>
+                    <span>${compra.quantidade} x ${formatMoney(compra.precoMedio)}</span>
+                    <span class="compra-valor">${formatMoney(compra.valorInvestido)}</span>
+                  </div>
+                `).join('')}
+                <div class="compra-total">
+                  <span>📊 Total</span>
+                  <span>${quantidade} cotas</span>
+                  <span class="compra-valor">${formatMoney(valorInvestido)}</span>
+                </div>
+              </div>
+            </div>
+          ` : ''}
+        `;
+        
+        container.appendChild(item);
+      });
     }
 
 
